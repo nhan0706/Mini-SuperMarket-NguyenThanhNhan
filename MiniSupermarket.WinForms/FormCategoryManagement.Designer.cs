@@ -43,7 +43,7 @@
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(513, 89);
+            btnLoad.Location = new Point(52, 27);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(75, 23);
             btnLoad.TabIndex = 0;
@@ -53,7 +53,7 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(513, 118);
+            btnAdd.Location = new Point(497, 40);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(75, 23);
             btnAdd.TabIndex = 1;
@@ -63,7 +63,7 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(513, 147);
+            btnUpdate.Location = new Point(589, 40);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(75, 23);
             btnUpdate.TabIndex = 2;
@@ -73,7 +73,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(513, 176);
+            btnDelete.Location = new Point(680, 40);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(75, 23);
             btnDelete.TabIndex = 3;
@@ -83,7 +83,7 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(513, 205);
+            btnSearch.Location = new Point(149, 27);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(75, 23);
             btnSearch.TabIndex = 4;
@@ -93,40 +93,44 @@
             // 
             // txtCategoryName
             // 
-            txtCategoryName.Location = new Point(656, 108);
+            txtCategoryName.Location = new Point(507, 157);
             txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(100, 23);
+            txtCategoryName.Size = new Size(225, 23);
             txtCategoryName.TabIndex = 5;
+            txtCategoryName.TextChanged += txtCategoryName_TextChanged;
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(656, 203);
+            txtKeyword.Location = new Point(230, 27);
             txtKeyword.Name = "txtKeyword";
             txtKeyword.Size = new Size(100, 23);
             txtKeyword.TabIndex = 6;
+            txtKeyword.TextChanged += txtKeyword_TextChanged;
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(656, 151);
+            txtDescription.Location = new Point(507, 216);
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(100, 23);
+            txtDescription.Size = new Size(225, 23);
             txtDescription.TabIndex = 7;
             // 
             // txtId
             // 
-            txtId.Location = new Point(656, 59);
+            txtId.Location = new Point(507, 92);
             txtId.Name = "txtId";
-            txtId.Size = new Size(100, 23);
+            txtId.Size = new Size(225, 23);
             txtId.TabIndex = 8;
+            txtId.TextChanged += txtId_TextChanged;
             // 
             // dgvCategories
             // 
             dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(173, 89);
+            dgvCategories.Location = new Point(52, 67);
             dgvCategories.Name = "dgvCategories";
-            dgvCategories.Size = new Size(240, 172);
+            dgvCategories.Size = new Size(439, 172);
             dgvCategories.TabIndex = 9;
             dgvCategories.CellClick += dgvCategories_CellClick;
+            dgvCategories.CellContentClick += dgvCategories_CellContentClick;
             // 
             // FormCategoryManagement
             // 
