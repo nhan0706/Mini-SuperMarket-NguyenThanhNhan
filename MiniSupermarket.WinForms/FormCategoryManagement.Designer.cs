@@ -50,118 +50,65 @@
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTitle.Location = new Point(24, 15);
+            lblTitle.Location = new Point(27, 20);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(340, 25);
+            lblTitle.Size = new Size(422, 32);
             lblTitle.TabIndex = 10;
             lblTitle.Text = "QUẢN LÝ DANH MỤC NHÓM HÀNG";
             // 
             // lblKeyword
             // 
             lblKeyword.AutoSize = true;
-            lblKeyword.Location = new Point(24, 62);
+            lblKeyword.Location = new Point(27, 83);
             lblKeyword.Name = "lblKeyword";
-            lblKeyword.Size = new Size(63, 15);
+            lblKeyword.Size = new Size(73, 20);
             lblKeyword.TabIndex = 11;
             lblKeyword.Text = "Tìm kiếm:";
             // 
-            // txtKeyword
+            // lblId
             // 
-            txtKeyword.Location = new Point(95, 58);
-            txtKeyword.Name = "txtKeyword";
-            txtKeyword.PlaceholderText = "Nhập tên nhóm hàng cần tìm...";
-            txtKeyword.Size = new Size(255, 23);
-            txtKeyword.TabIndex = 0;
+            lblId.AutoSize = true;
+            lblId.Location = new Point(645, 128);
+            lblId.Name = "lblId";
+            lblId.Size = new Size(112, 20);
+            lblId.TabIndex = 12;
+            lblId.Text = "Mã nhóm hàng:";
             // 
-            // btnSearch
+            // lblCategoryName
             // 
-            btnSearch.Location = new Point(360, 57);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(85, 26);
-            btnSearch.TabIndex = 1;
-            btnSearch.Text = "Tìm kiếm";
-            btnSearch.UseVisualStyleBackColor = true;
-            btnSearch.Click += btnSearch_Click;
+            lblCategoryName.AutoSize = true;
+            lblCategoryName.Location = new Point(645, 203);
+            lblCategoryName.Name = "lblCategoryName";
+            lblCategoryName.Size = new Size(114, 20);
+            lblCategoryName.TabIndex = 13;
+            lblCategoryName.Text = "Tên nhóm hàng:";
+            // 
+            // lblDescription
+            // 
+            lblDescription.AutoSize = true;
+            lblDescription.Location = new Point(645, 277);
+            lblDescription.Name = "lblDescription";
+            lblDescription.Size = new Size(51, 20);
+            lblDescription.TabIndex = 14;
+            lblDescription.Text = "Mô tả:";
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(455, 57);
+            btnLoad.Location = new Point(520, 76);
+            btnLoad.Margin = new Padding(3, 4, 3, 4);
             btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(85, 26);
+            btnLoad.Size = new Size(97, 35);
             btnLoad.TabIndex = 2;
             btnLoad.Text = "Tải lại";
             btnLoad.UseVisualStyleBackColor = true;
             btnLoad.Click += btnLoad_Click;
             // 
-            // dgvCategories
-            // 
-            dgvCategories.AllowUserToAddRows = false;
-            dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(24, 96);
-            dgvCategories.MultiSelect = false;
-            dgvCategories.Name = "dgvCategories";
-            dgvCategories.ReadOnly = true;
-            dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCategories.Size = new Size(516, 330);
-            dgvCategories.TabIndex = 3;
-            dgvCategories.CellClick += dgvCategories_CellClick;
-            // 
-            // lblId
-            // 
-            lblId.AutoSize = true;
-            lblId.Location = new Point(564, 96);
-            lblId.Name = "lblId";
-            lblId.Size = new Size(95, 15);
-            lblId.TabIndex = 12;
-            lblId.Text = "Mã nhóm hàng:";
-            // 
-            // txtId
-            // 
-            txtId.Location = new Point(564, 116);
-            txtId.Name = "txtId";
-            txtId.ReadOnly = true;
-            txtId.Size = new Size(275, 23);
-            txtId.TabIndex = 4;
-            // 
-            // lblCategoryName
-            // 
-            lblCategoryName.AutoSize = true;
-            lblCategoryName.Location = new Point(564, 152);
-            lblCategoryName.Name = "lblCategoryName";
-            lblCategoryName.Size = new Size(100, 15);
-            lblCategoryName.TabIndex = 13;
-            lblCategoryName.Text = "Tên nhóm hàng:";
-            // 
-            // txtCategoryName
-            // 
-            txtCategoryName.Location = new Point(564, 172);
-            txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(275, 23);
-            txtCategoryName.TabIndex = 5;
-            // 
-            // lblDescription
-            // 
-            lblDescription.AutoSize = true;
-            lblDescription.Location = new Point(564, 208);
-            lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(45, 15);
-            lblDescription.TabIndex = 14;
-            lblDescription.Text = "Mô tả:";
-            // 
-            // txtDescription
-            // 
-            txtDescription.Location = new Point(564, 228);
-            txtDescription.Multiline = true;
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(275, 80);
-            txtDescription.TabIndex = 6;
-            // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(564, 330);
+            btnAdd.Location = new Point(645, 440);
+            btnAdd.Margin = new Padding(3, 4, 3, 4);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(85, 32);
+            btnAdd.Size = new Size(97, 43);
             btnAdd.TabIndex = 7;
             btnAdd.Text = "Thêm mới";
             btnAdd.UseVisualStyleBackColor = true;
@@ -169,9 +116,10 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(659, 330);
+            btnUpdate.Location = new Point(753, 440);
+            btnUpdate.Margin = new Padding(3, 4, 3, 4);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(85, 32);
+            btnUpdate.Size = new Size(97, 43);
             btnUpdate.TabIndex = 8;
             btnUpdate.Text = "Cập nhật";
             btnUpdate.UseVisualStyleBackColor = true;
@@ -179,19 +127,83 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(754, 330);
+            btnDelete.Location = new Point(862, 440);
+            btnDelete.Margin = new Padding(3, 4, 3, 4);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(85, 32);
+            btnDelete.Size = new Size(97, 43);
             btnDelete.TabIndex = 9;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(411, 76);
+            btnSearch.Margin = new Padding(3, 4, 3, 4);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(97, 35);
+            btnSearch.TabIndex = 1;
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // txtCategoryName
+            // 
+            txtCategoryName.Location = new Point(645, 229);
+            txtCategoryName.Margin = new Padding(3, 4, 3, 4);
+            txtCategoryName.Name = "txtCategoryName";
+            txtCategoryName.Size = new Size(314, 27);
+            txtCategoryName.TabIndex = 5;
+            // 
+            // txtKeyword
+            // 
+            txtKeyword.Location = new Point(109, 77);
+            txtKeyword.Margin = new Padding(3, 4, 3, 4);
+            txtKeyword.Name = "txtKeyword";
+            txtKeyword.PlaceholderText = "Nhập tên nhóm hàng cần tìm...";
+            txtKeyword.Size = new Size(291, 27);
+            txtKeyword.TabIndex = 0;
+            // 
+            // txtDescription
+            // 
+            txtDescription.Location = new Point(645, 304);
+            txtDescription.Margin = new Padding(3, 4, 3, 4);
+            txtDescription.Multiline = true;
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(314, 105);
+            txtDescription.TabIndex = 6;
+            txtDescription.TextChanged += txtDescription_TextChanged;
+            // 
+            // txtId
+            // 
+            txtId.Location = new Point(645, 155);
+            txtId.Margin = new Padding(3, 4, 3, 4);
+            txtId.Name = "txtId";
+            txtId.ReadOnly = true;
+            txtId.Size = new Size(314, 27);
+            txtId.TabIndex = 4;
+            // 
+            // dgvCategories
+            // 
+            dgvCategories.AllowUserToAddRows = false;
+            dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCategories.Location = new Point(27, 128);
+            dgvCategories.Margin = new Padding(3, 4, 3, 4);
+            dgvCategories.MultiSelect = false;
+            dgvCategories.Name = "dgvCategories";
+            dgvCategories.ReadOnly = true;
+            dgvCategories.RowHeadersWidth = 51;
+            dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCategories.Size = new Size(590, 440);
+            dgvCategories.TabIndex = 3;
+            dgvCategories.CellClick += dgvCategories_CellClick;
+            // 
             // FormCategoryManagement
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(865, 455);
+            ClientSize = new Size(989, 607);
             Controls.Add(lblTitle);
             Controls.Add(lblKeyword);
             Controls.Add(lblId);
@@ -207,6 +219,7 @@
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
             Controls.Add(btnLoad);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FormCategoryManagement";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý Danh mục Nhóm hàng - MiniSupermarket";

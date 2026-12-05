@@ -196,6 +196,11 @@ namespace MiniSupermarket.WinForms
             txtCategoryName.Text = "";
             txtDescription.Text = "";
         }
+
+        private void txtDescription_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 
     // Lớp DTO trung gian tại Client hứng dữ liệu JSON trả về từ Server
