@@ -47,9 +47,8 @@ namespace MiniSupermarket.API.Controllers
 
             var result = _customers
                 .Where(c => c.CustomerName.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-
-                         || c.PhoneNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase));
-
+                         || c.PhoneNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+                .ToList();
 
             return Ok(result);
         }

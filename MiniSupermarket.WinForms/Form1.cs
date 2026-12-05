@@ -6,5 +6,17 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
         }
+
+        private void btnOpenCategories_Click(object sender, EventArgs e)
+        {
+            using var form = new FormCategoryManagement();
+            form.ShowDialog(this);
+        }
+
+        private void btnOpenCustomers_Click(object sender, EventArgs e)
+        {
+            using var form = new FormCustomerManagement();
+            form.ShowDialog(this);
+        }
     }
 }
