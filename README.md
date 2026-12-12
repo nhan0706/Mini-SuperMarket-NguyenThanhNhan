@@ -1,118 +1,201 @@
-# 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
+# Siêu thị Mini Tổng hợp Đời Sống Xanh
 
-> **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
-> **Bài thực hành:** Buổi 1 & Buổi 2 – RESTful Web API, Bảo mật JWT Authentication, Phân quyền Role-Based, Data Annotations & WinForms Client
+Hệ thống quản lý bán hàng và kho cho siêu thị mini gồm **ASP.NET Core Web API (.NET 9)** kết hợp **Entity Framework Core Code First** (MySQL/MariaDB qua XAMPP) và ứng dụng desktop **Windows Forms**.
 
----
-
-## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server)
-
-Dự án được tổ chức theo mô hình phân tầng gồm 2 project độc lập trong cùng một Solution:
-
-- **`MiniSupermarket.API` (Backend):** Dự án ASP.NET Core Web API chịu trách nhiệm quản lý dữ liệu In-Memory, kiểm tra hợp lệ dữ liệu bằng **Data Annotations**, xác thực người dùng bằng **JWT Bearer Token** (`AuthController`), phân quyền theo vai trò (`Admin`, `Cashier`) và cung cấp các RESTful API chuẩn hóa (`GET`, `POST`, `PUT`, `DELETE`, `Search`).
-- **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms đóng vai trò giao diện đăng nhập và quản lý tại quầy, sử dụng `HttpClient`, `System.Net.Http.Json` cùng `SessionManager` để lưu trữ JWT Token, đính kèm header `Authorization: Bearer <token>` khi gọi API và phân quyền giao diện theo vai trò đang đăng nhập.
+- **Môn học:** Lập trình Ứng dụng .NET Core (`229162`)
+- **Bài thực hành:** Buổi 3 — Entity Framework Core Code First và MySQL qua XAMPP
+- **Nhánh:** `buoi_03`
 
 ---
 
-## 🛠️ 2. Công nghệ & Công cụ Sử dụng
+## Mục lục
 
-- **Ngôn ngữ lập trình:** C# (.NET 9.0)
-- **Backend:** ASP.NET Core Web API, Controllers, In-Memory Data, LINQ, Data Annotations
-- **Bảo mật & Phân quyền:** `System.IdentityModel.Tokens.Jwt`, `Microsoft.AspNetCore.Authentication.JwtBearer`, `[Authorize]`, `[Authorize(Roles = ...)]`
-- **Frontend:** Windows Forms App, `System.Net.Http.Json`, `SessionManager` / `ApiClientService`
-- **Kiểm thử API:** Swagger UI (`Swashbuckle.AspNetCore`) tích hợp nút **Authorize 🔒** nhập Bearer Token
-- **Môi trường phát triển:** Visual Studio 2022 / 2026
+- [Kiến trúc & Công nghệ](#kiến-trúc--công-nghệ)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Cơ sở dữ liệu & Dữ liệu mẫu](#cơ-sở-dữ-liệu--dữ-liệu-mẫu)
+- [Hướng dẫn cài đặt & chạy trên Windows](#hướng-dẫn-cài-đặt--chạy-trên-windows)
+- [Tài khoản thực hành & Xác thực JWT](#tài-khoản-thực-hành--xác-thực-jwt)
+- [Phân quyền & Danh sách API](#phân-quyền--danh-sách-api)
+- [Quy tắc nghiệp vụ chính](#quy-tắc-nghiệp-vụ-chính)
+- [Tác giả](#tác-giả)
 
 ---
 
-## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
+## Kiến trúc & Công nghệ
+
+| Thành phần | Công nghệ sử dụng |
+| --- | --- |
+| **Backend API** | ASP.NET Core Web API (`.NET 9`), Swagger / Swashbuckle |
+| **ORM & Database** | Entity Framework Core 9 (`Pomelo.EntityFrameworkCore.MySql`), MariaDB 10.11 / MySQL (XAMPP) |
+| **Bảo mật** | JWT Bearer Authentication (HS256), `IPasswordHasher<User>`, kiểm tra hiệu lực phiên theo DB |
+| **Desktop Client** | Windows Forms (`.NET 9 Windows`), giao tiếp API qua HTTPS với `HttpClient` & JWT |
+
+**Giao diện WinForms (`Form1`)** gom đăng nhập (`FormLogin`), thanh điều hướng 6 phân hệ bên trái và các màn hình thao tác vào chung một cửa sổ:
+- Chuyển phân hệ bằng menu bên trái (tự động khóa/mở theo vai trò người dùng).
+- Dùng nút **Quay lại** để trở về màn hình danh sách khi đang nhập liệu hoặc xem chi tiết/lập hóa đơn.
+
+---
+
+## Cấu trúc thư mục
 
 ```text
-Mini-SuperMarket-NguyenThanhNhan/
-│
-├── MiniSupermarket.API/                 # Dự án Backend Web API
-│   ├── Models/
-│   │   ├── Category.cs                  # Thực thể Nhóm hàng hóa
-│   │   └── Customer.cs                  # Thực thể Khách hàng thân thiết (kèm Data Annotations)
-│   ├── Controllers/
-│   │   ├── AuthController.cs            # API Đăng nhập & cấp phát JWT Token (HS256)
-│   │   ├── CategoriesController.cs      # API CRUD, Tìm kiếm Nhóm hàng ([Authorize]) & endpoint phân quyền
-│   │   └── CustomersController.cs       # API CRUD, Tìm kiếm, kiểm tra trùng SĐT & phân quyền Xóa (Admin)
-│   ├── Properties/
-│   │   └── launchSettings.json          # Cấu hình cổng https://localhost:7123 & tự mở Swagger UI
-│   └── Program.cs                       # Cấu hình JWT Bearer, Middleware & Swagger Authorize
-│
-├── MiniSupermarket.WinForms/            # Dự án Frontend Windows Forms
-│   ├── SessionManager.cs                # Lưu phiên đăng nhập (JwtToken, CurrentRole) & ApiClientService
-│   ├── FormLogin.cs                     # Giao diện Đăng nhập lấy JWT Token từ API
-│   ├── Form1.cs                         # Màn hình chính chọn phân hệ nghiệp vụ theo quyền hiện tại
-│   ├── FormCategoryManagement.cs        # Giao diện Quản lý Nhóm hàng (gọi API kèm Bearer Token)
-│   ├── FormCustomerManagement.cs        # Giao diện Quản lý Khách hàng (kèm Bearer Token & khóa nút Xóa với Cashier)
-│   └── Program.cs                       # Điểm khởi chạy ứng dụng (mở FormLogin đầu tiên)
-│
-├── Mini-SuperMarket-NguyenThanhNhan.sln # Tệp Solution
-└── README.md                            # Tài liệu mô tả dự án
+LTUD/
+├── Mini-SuperMarket-NguyenThanhNhan.sln
+├── MiniSupermarket.API/          # ASP.NET Core Web API & EF Core Code First
+│   ├── Controllers/              # Auth, Categories, Customers, Products, Orders, OrderDetails, Users
+│   ├── Data/                     # SupermarketDbContext, SeedData, OrderQueries, SessionIdentity, Migrations
+│   ├── Models/                   # Thực thể và DTO request/response (kèm Data Annotations)
+│   ├── Swagger/                  # AccessOperationFilter hiển thị quyền truy cập & ổ khóa Bearer
+│   ├── appsettings.json          # Cấu hình chuỗi kết nối mặc định
+│   └── Program.cs                # Cấu hình DI, EF Core, JWT Bearer, Swagger
+└── MiniSupermarket.WinForms/     # Ứng dụng Desktop WinForms
+    ├── Form1.cs                  # Khung cửa sổ chính, điều hướng phân hệ & xác nhận inline
+    ├── FormLogin.cs              # Màn hình đăng nhập
+    ├── SessionManager.cs         # Lưu JWT/Role và ApiClientService gọi https://localhost:7123/api/
+    └── Form*.cs                  # Các màn hình quản lý danh mục, khách hàng, sản phẩm, hóa đơn, nhân viên
 ```
 
 ---
 
-## 🔐 4. Bảo mật JWT & Danh sách API Endpoints
+## Cơ sở dữ liệu & Dữ liệu mẫu
 
-### Tài khoản kiểm thử mặc định
-| Tài khoản | Mật khẩu | Vai trò (`Role`) | Quyền hạn |
-| :--- | :--- | :--- | :--- |
-| `admin` | `123456` | `Admin` | Toàn quyền CRUD, truy cập `admin-dashboard`, `staff-pos` và **Xóa khách hàng** |
-| `cashier` | `123456` | `Cashier` | Xem / Tìm kiếm / Thêm / Sửa danh mục & khách hàng, truy cập `staff-pos`, **bị khóa quyền Xóa khách hàng** (`403 Forbidden`) |
+Các migration tạo **6 bảng** (mã hóa `utf8mb4` / `utf8mb4_unicode_ci`) và nạp sẵn **15 bản ghi mẫu cho mỗi bảng**. Migration `AlignSchemaWithSample` đồng bộ cấu trúc cột theo dữ liệu mẫu (chuyển giá bán sang `Products.Price`).
 
-### 1. Xác thực (`/api/auth`)
-| Phương thức | Endpoint | Phân quyền | Chức năng |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/login` | Public | Đăng nhập, trả về chuỗi JWT Token (hiệu lực 2 giờ) & `role` |
-
-### 2. Quản lý Nhóm hàng (`/api/categories`)
-| Phương thức | Endpoint | Phân quyền | Chức năng |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/categories` | `[Authorize]` | Lấy toàn bộ danh sách nhóm hàng |
-| `GET` | `/api/categories/{id}` | `[Authorize]` | Lấy chi tiết nhóm hàng theo ID |
-| `GET` | `/api/categories/search?keyword=...` | `[Authorize]` | Tìm kiếm nhóm hàng theo tên |
-| `POST` | `/api/categories` | `[Authorize]` | Thêm mới nhóm hàng |
-| `PUT` | `/api/categories/{id}` | `[Authorize]` | Cập nhật thông tin nhóm hàng |
-| `DELETE` | `/api/categories/{id}` | `[Authorize]` | Xóa nhóm hàng theo ID |
-| `GET` | `/api/categories/admin-dashboard` | `Admin` | Kiểm tra phân quyền dành riêng cho Quản trị viên |
-| `GET` | `/api/categories/staff-pos` | `Admin, Cashier` | Kiểm tra phân quyền chung cho nhân viên POS |
-
-### 3. Quản lý Khách hàng (`/api/customers`)
-| Phương thức | Endpoint | Phân quyền | Chức năng |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/customers` | `Admin, Cashier` | Lấy toàn bộ danh sách khách hàng |
-| `GET` | `/api/customers/{id}` | `Admin, Cashier` | Lấy chi tiết khách hàng theo ID |
-| `GET` | `/api/customers/search?keyword=...` | `Admin, Cashier` | Tìm kiếm theo tên hoặc số điện thoại |
-| `POST` | `/api/customers` | `Admin, Cashier` | Thêm mới khách hàng (validate Data Annotations & `409 Conflict` nếu trùng SĐT) |
-| `PUT` | `/api/customers/{id}` | `Admin, Cashier` | Cập nhật thông tin khách hàng |
-| `DELETE` | `/api/customers/{id}` | **`Admin`** | Xóa khách hàng theo ID (chặn `Cashier` với `403 Forbidden`) |
+| Bảng | Số bản ghi mẫu | Mô tả & ràng buộc chính |
+| --- | ---: | --- |
+| `Users` | 15 | Tài khoản nhân viên, `Username` duy nhất, `Role`, mật khẩu băm (`PasswordHash`), `IsActive` |
+| `Categories` | 15 | Nhóm hàng, `CategoryName` duy nhất, mô tả |
+| `Products` | 15 | `Barcode` duy nhất, tên sản phẩm, `Price >= 0`, `StockQuantity >= 0`, khóa ngoại `CategoryId` (`Restrict`) |
+| `Customers` | 15 | Khách hàng, `PhoneNumber` duy nhất (`0\d{9}`), địa chỉ, `MembershipRank`, `RewardPoints` (`0–1.000.000`) |
+| `Orders` | 15 | Hóa đơn, `OrderCode` duy nhất, `TotalItems`, `FinalAmount`, `RewardPoints`, FK `CustomerId` và `CashierUsername` (`Restrict`) |
+| `OrderDetails` | 15 | Chi tiết từng dòng hóa đơn: sản phẩm, `UnitPrice` tại thời điểm bán, `Quantity > 0`, `LineTotal` |
 
 ---
 
-## 🚀 5. Hướng dẫn Chạy và Kiểm thử Dự án
+## Hướng dẫn cài đặt & chạy trên Windows
 
-### Chạy đồng thời cả 2 Project trên Visual Studio
-1. Mở tệp `Mini-SuperMarket-NguyenThanhNhan.sln` bằng Visual Studio.
-2. Nhấp chuột phải vào tên Solution (trên cùng) → chọn **Configure Startup Projects...** (hoặc **Properties**).
-3. Chọn **Multiple startup projects** và đặt cột **Action** cho cả 2 project thành **Start**:
-   - `MiniSupermarket.API` → **Start**
-   - `MiniSupermarket.WinForms` → **Start**
-4. Nhấn **Apply** → **OK**, sau đó nhấn **F5** để khởi chạy đồng thời Web API (Swagger UI tại `https://localhost:7123/swagger`) và giao diện WinForms (`FormLogin`).
+### 1. Yêu cầu môi trường
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- **XAMPP** (dịch vụ **MySQL / MariaDB 10.11**; bật thêm **Apache** nếu muốn quản trị qua phpMyAdmin)
+- **Visual Studio 2022** (hoặc chạy trực tiếp bằng `.NET CLI`)
 
-### Kiểm thử nhanh
-- **Trên Swagger UI:** Gọi `POST /api/auth/login` để lấy `token` → bấm nút **Authorize 🔒** ở góc phải → dán `token` vào ô Value → thử gọi các API của `Categories` và `Customers`.
-- **Trên WinForms:**
-  - Đăng nhập `cashier` / `123456` → vào **Quản lý Khách hàng** kiểm tra tải danh sách, Thêm/Sửa/Tìm kiếm thành công và nút **Xóa** bị khóa (`Xóa (Chỉ Admin)`).
-  - Đăng nhập `admin` / `123456` → vào **Quản lý Khách hàng** kiểm tra đầy đủ cả 4 thao tác Thêm/Sửa/Xóa/Tìm kiếm.
+### 2. Khởi động MySQL & cấu hình kết nối
+1. Mở **XAMPP Control Panel** và bấm **Start** cho **MySQL**.
+2. Mặc định `MiniSupermarket.API/appsettings.json` kết nối đến:
+   ```text
+   Server=127.0.0.1;Port=3306;Database=MiniSupermarketDb;User ID=root;Password=;
+   ```
+3. Nếu máy dùng cổng, tài khoản hoặc mật khẩu khác, ghi đè chuỗi kết nối trước khi chạy migration/API bằng biến môi trường `ConnectionStrings__Supermarket` hoặc cấu hình **User Secrets** cho project `MiniSupermarket.API`:
+   ```powershell
+   $env:ConnectionStrings__Supermarket = "Server=127.0.0.1;Port=3306;Database=MiniSupermarketDb;User ID=root;Password=your_password;"
+   ```
+
+### 3. Khôi phục công cụ, tạo CSDL và build solution
+Chạy tại thư mục gốc chứa file `.sln` (tài khoản MySQL cần có quyền tạo database và bảng cho lần đầu):
+
+```powershell
+dotnet tool restore
+dotnet ef database update --project MiniSupermarket.API
+dotnet build Mini-SuperMarket-NguyenThanhNhan.sln
+```
+
+Nếu Windows chưa tin cậy chứng chỉ HTTPS phát triển cục bộ, chạy thêm:
+
+```powershell
+dotnet dev-certs https --trust
+```
+
+### 4. Khởi chạy ứng dụng
+- **Cách 1 — Visual Studio (Khuyên dùng):**
+  1. Mở `Mini-SuperMarket-NguyenThanhNhan.sln`.
+  2. Thiết lập **Multiple startup projects** cho cả `MiniSupermarket.API` (profile `https`) và `MiniSupermarket.WinForms`.
+  3. Nhấn **F5** để khởi chạy.
+- **Cách 2 — .NET CLI (2 cửa sổ PowerShell):**
+  ```powershell
+  # Terminal 1: Khởi chạy API (https://localhost:7123)
+  dotnet run --project MiniSupermarket.API --launch-profile https
+
+  # Terminal 2: Khởi chạy WinForms
+  dotnet run --project MiniSupermarket.WinForms
+  ```
+
+- **Swagger UI:** [https://localhost:7123/swagger](https://localhost:7123/swagger)
+- **Base URL mặc định của WinForms:** `https://localhost:7123/api/` (có thể đổi trong `MiniSupermarket.WinForms/SessionManager.cs` nếu thay đổi port).
 
 ---
 
-## 👨‍💻 6. Tác giả
+## Tài khoản thực hành & Xác thực JWT
+
+| Tên đăng nhập | Mật khẩu | Vai trò (`Role`) |
+| --- | --- | --- |
+| `admin` | `123456` | `Admin` |
+| `cashier` | `123456` | `Cashier` |
+| `nhanvien03` – `nhanvien15` (số lẻ) | `123456` | `Cashier` |
+| `nhanvien04` – `nhanvien14` (số chẵn) | `123456` | `Warehouse` |
+
+**Lưu ý khi dùng JWT trên Swagger / API:**
+- Đăng nhập qua `POST /api/auth/login` để lấy `token` (thời hạn **2 giờ**), sau đó bấm **Authorize** trên Swagger UI và dán chuỗi token (không cần gõ tiền tố `Bearer`).
+- Mỗi request đều được xác thực lại trạng thái `IsActive`, `Username`, `Role` và phiên bản mật khẩu (`SessionIdentity.VersionClaim`) với CSDL; khi đổi vai trò, đổi mật khẩu hoặc khóa tài khoản, token cũ sẽ mất hiệu lực ngay.
+- Nếu không cấu hình `JwtSettings:Secret`, API tự sinh khóa ngẫu nhiên lúc khởi động, nên cần đăng nhập lại sau mỗi lần restart API.
+
+---
+
+## Phân quyền & Danh sách API
+
+| Phân hệ / Endpoint | `Admin` | `Cashier` | `Warehouse` |
+| --- | --- | --- | --- |
+| **Nhóm hàng** `/api/categories` | Xem, tìm, thêm, sửa, xóa | Xem, tìm | Xem, tìm |
+| **Khách hàng** `/api/customers` | Xem, tìm, thêm, sửa, xóa | Xem, tìm | — |
+| **Sản phẩm** `/api/products` | Xem, tìm, thêm, sửa, xóa, điều chỉnh tồn | Xem, tìm | Xem, tìm, điều chỉnh tồn |
+| **Hóa đơn** `/api/orders` | Xem tất cả, lập, hủy | Lập và xem hóa đơn của mình | — |
+| **Chi tiết hóa đơn** `/api/order-details` | Xem tất cả | Xem chi tiết hóa đơn của mình | — |
+| **Nhân viên** `/api/users` | Xem, tìm, thêm, sửa, đổi mật khẩu, khóa, xóa | — | — |
+
+<details>
+<summary>Chi tiết các endpoint chính</summary>
+
+- **Xác thực (`/api/auth`)**
+  - `POST /api/auth/login`: Đăng nhập lấy JWT token và vai trò.
+- **Nhóm hàng (`/api/categories`)**
+  - `GET /api/categories`, `GET /api/categories/{id}`, `GET /api/categories/search?keyword=...`
+  - `POST /api/categories`, `PUT /api/categories/{id}`, `DELETE /api/categories/{id}`
+  - `GET /api/categories/admin-dashboard` (`Admin`), `GET /api/categories/staff-pos` (`Admin, Cashier`)
+- **Khách hàng (`/api/customers`)**
+  - `GET /api/customers`, `GET /api/customers/{id}`, `GET /api/customers/search?keyword=...`
+  - `POST /api/customers`, `PUT /api/customers/{id}`, `DELETE /api/customers/{id}`
+- **Sản phẩm (`/api/products`)**
+  - `GET /api/products?keyword=...&categoryId=...`, `GET /api/products/{id}`
+  - `POST /api/products`, `PUT /api/products/{id}`, `DELETE /api/products/{id}`
+  - `POST /api/products/{id}/stock`: Điều chỉnh tồn kho (`{ "delta": 5 }` để tăng, số âm để giảm; tối đa ±1.000.000/lần).
+- **Hóa đơn & Chi tiết (`/api/orders`, `/api/order-details`)**
+  - `GET /api/orders?keyword=...`, `GET /api/orders/{id}`
+  - `POST /api/orders`: Lập hóa đơn bán hàng.
+  - `POST /api/orders/{id}/cancel`: Hủy hóa đơn (`Admin`).
+  - `GET /api/order-details?orderId=...`, `GET /api/order-details/{id}`
+- **Nhân viên (`/api/users`)**
+  - `GET /api/users?keyword=...`, `GET /api/users/{id}`
+  - `POST /api/users`, `PUT /api/users/{id}`, `DELETE /api/users/{id}`
+
+</details>
+
+---
+
+## Quy tắc nghiệp vụ chính
+
+- **Lập hóa đơn (`POST /api/orders`):**
+  - Nhận `customerId`, danh sách `lines` (gồm `productId`, `quantity` từ `1` đến `10.000`, tối đa `100` dòng) và `requestId` (`Guid`) để chống tạo trùng hóa đơn khi client gửi lại cùng giao dịch.
+  - Toàn bộ thao tác định giá theo giá bán hiện hành, trừ tồn kho và cộng **1 điểm tích lũy cho mỗi 10.000 đồng** diễn ra trong một transaction (`IsolationLevel.ReadCommitted`).
+- **Hủy hóa đơn (`POST /api/orders/{id}/cancel`):**
+  - Chỉ `Admin` được phép thực hiện; hoàn trả số lượng tồn kho, thu hồi điểm tích lũy đã cộng của khách hàng và xóa hóa đơn cùng chi tiết trong một transaction.
+- **Toàn vẹn dữ liệu & Bảo vệ tài khoản:**
+  - Xóa bản ghi đang được tham chiếu (nhóm hàng còn sản phẩm, sản phẩm đã bán, khách hàng/nhân viên đã có hóa đơn) hoặc trùng khóa duy nhất trả về `409 Conflict`.
+  - Nhân viên từng lập hóa đơn có thể chuyển sang trạng thái khóa (`IsActive = false`) thay vì xóa.
+  - Tài khoản quản trị gốc (`UserId = 1`) và tài khoản đang đăng nhập được bảo vệ, không thể xóa, khóa hoặc đổi sang vai trò khác `Admin`.
+
+---
+
+## Tác giả
 
 - **Họ tên sinh viên:** Nguyễn Thành Nhân
-- **Mã sinh viên:** 2124110299
-- **Lớp học phần:** CCQ2411G
+- **Mã sinh viên:** `2124110299`
+- **Lớp học phần:** `CCQ2411G`
