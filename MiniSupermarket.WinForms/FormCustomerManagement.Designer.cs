@@ -218,7 +218,7 @@
             // 
             btnAdd.Location = new Point(608, 412);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(85, 32);
+            btnAdd.Size = new Size(80, 32);
             btnAdd.TabIndex = 10;
             btnAdd.Text = "Thêm mới";
             btnAdd.UseVisualStyleBackColor = true;
@@ -226,9 +226,9 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(703, 412);
+            btnUpdate.Location = new Point(694, 412);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(85, 32);
+            btnUpdate.Size = new Size(80, 32);
             btnUpdate.TabIndex = 11;
             btnUpdate.Text = "Cập nhật";
             btnUpdate.UseVisualStyleBackColor = true;
@@ -236,9 +236,9 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(798, 412);
+            btnDelete.Location = new Point(780, 412);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(85, 32);
+            btnDelete.Size = new Size(108, 32);
             btnDelete.TabIndex = 12;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = true;
