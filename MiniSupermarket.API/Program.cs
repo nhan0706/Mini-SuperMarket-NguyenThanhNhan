@@ -1,12 +1,29 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using MiniSupermarket.API.Data;
+using MiniSupermarket.API.Models;
+using MiniSupermarket.API.Swagger;
 using Microsoft.OpenApi.Models;
+using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("Supermarket")
+    ?? throw new InvalidOperationException("Thiếu cấu hình ConnectionStrings:Supermarket.");
+builder.Services.AddDbContext<SupermarketDbContext>(options =>
+    options.UseMySql(connectionString, new MariaDbServerVersion(new Version(10, 11, 0))));
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
 // Cấu hình dịch vụ xác thực JWT Bearer
-var jwtSecret = builder.Configuration["JwtSettings:Secret"] ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
+var jwtSecret = builder.Configuration["JwtSettings:Secret"];
+var signingKey = new SymmetricSecurityKey(string.IsNullOrWhiteSpace(jwtSecret)
+    ? RandomNumberGenerator.GetBytes(32)
+    : Encoding.UTF8.GetBytes(jwtSecret));
+builder.Services.AddSingleton(signingKey);
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -17,9 +34,31 @@ builder.Services.AddAuthentication(options =>
     options.TokenValidationParameters = new TokenValidationParameters
     {
         ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(jwtSecret)),
+        IssuerSigningKey = signingKey,
         ValidateIssuer = false,
         ValidateAudience = false
+    };
+    options.Events = new JwtBearerEvents
+    {
+        OnTokenValidated = async context =>
+        {
+            var principal = context.Principal!;
+            if (!int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var id))
+            {
+                context.Fail("Vui lòng đăng nhập lại.");
+                return;
+            }
+
+            var database = context.HttpContext.RequestServices.GetRequiredService<SupermarketDbContext>();
+            var user = await database.Users.AsNoTracking().SingleOrDefaultAsync(item => item.UserId == id,
+                context.HttpContext.RequestAborted);
+            if (user is null || !user.IsActive || user.Username != principal.Identity?.Name ||
+                user.Role != principal.FindFirstValue(ClaimTypes.Role) ||
+                SessionIdentity.VersionFor(user.PasswordHash) != principal.FindFirstValue(SessionIdentity.VersionClaim))
+            {
+                context.Fail("Phiên đăng nhập không còn hiệu lực.");
+            }
+        }
     };
 });
 
@@ -38,20 +77,7 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Nhập chuỗi JWT Token vào ô bên dưới (không cần gõ chữ Bearer)."
     });
 
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
-    });
+    options.OperationFilter<AccessOperationFilter>();
 });
 
 var app = builder.Build();
