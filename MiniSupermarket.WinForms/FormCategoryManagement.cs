@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Headers;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Windows.Forms;
 
@@ -9,6 +9,10 @@ namespace MiniSupermarket.WinForms
         public FormCategoryManagement()
         {
             InitializeComponent();
+            DirectoryLayout.Arrange(this, lblTitle, dgvCategories, [lblKeyword, txtKeyword, btnSearch, btnLoad],
+                [lblId, txtId, lblCategoryName, txtCategoryName, lblDescription, txtDescription], [btnAdd, btnUpdate, btnDelete]);
+            txtCategoryName.MaxLength = 100;
+            txtDescription.MaxLength = 255;
         }
 
         // Bổ sung phương thức cấu hình HttpClient có gắn kèm Token bảo mật
@@ -27,9 +31,17 @@ namespace MiniSupermarket.WinForms
             return client;
         }
 
-        // Sự kiện Form vừa bật lên: Tự động tải dữ liệu từ API lên bảng
+        // Sự kiện Form vừa bật lên: Phân quyền giao diện và tự động tải dữ liệu từ API lên bảng
         private async void FormCategoryManagement_Load(object sender, EventArgs e)
         {
+            var canManage = SessionManager.CurrentRole == "Admin";
+            btnAdd.Enabled = canManage;
+            btnUpdate.Enabled = canManage;
+            btnDelete.Enabled = canManage;
+
+            // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
+            this.Text = $"Quản lý Danh mục Nhóm hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
+
             await LoadDataAsync();
         }
 
@@ -44,7 +56,7 @@ namespace MiniSupermarket.WinForms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
             }
         }
 
@@ -81,18 +93,19 @@ namespace MiniSupermarket.WinForms
                 var response = await client.PostAsJsonAsync("categories", newCat);
                 if (response.IsSuccessStatusCode)
                 {
-                    MessageBox.Show("Thêm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Form1.Report(this, "Thêm mới thành công!");
                     await LoadDataAsync(); // Tải lại danh sách mới
                     ClearInputs();         // Xóa sạch ô nhập
                 }
                 else
                 {
-                    MessageBox.Show("Thêm mới thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    var message = await ApiClientService.ReadErrorAsync(response, "Thêm mới thất bại!");
+                    Form1.Report(this, message);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
             }
         }
 
@@ -101,7 +114,7 @@ namespace MiniSupermarket.WinForms
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
-                MessageBox.Show("Vui lòng chọn nhóm hàng cần sửa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Form1.Report(this, "Vui lòng chọn nhóm hàng cần sửa!");
                 return;
             }
             try
@@ -118,18 +131,19 @@ namespace MiniSupermarket.WinForms
                 var response = await client.PutAsJsonAsync($"categories/{id}", updateCat);
                 if (response.IsSuccessStatusCode)
                 {
-                    MessageBox.Show("Cập nhật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Form1.Report(this, "Cập nhật thành công!");
                     await LoadDataAsync();
                     ClearInputs();
                 }
                 else
                 {
-                    MessageBox.Show("Cập nhật thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    var message = await ApiClientService.ReadErrorAsync(response, "Cập nhật thất bại!");
+                    Form1.Report(this, message);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
             }
         }
 
@@ -138,12 +152,11 @@ namespace MiniSupermarket.WinForms
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
-                MessageBox.Show("Vui lòng chọn nhóm hàng cần xóa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Form1.Report(this, "Vui lòng chọn nhóm hàng cần xóa!");
                 return;
             }
             int id = int.Parse(txtId.Text);
-            var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (confirm == DialogResult.Yes)
+            if (await Form1.ConfirmAsync(this, $"Bạn có chắc muốn xóa nhóm hàng ID = {id}?"))
             {
                 try
                 {
@@ -151,18 +164,19 @@ namespace MiniSupermarket.WinForms
                     var response = await client.DeleteAsync($"categories/{id}");
                     if (response.IsSuccessStatusCode)
                     {
-                        MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Form1.Report(this, "Xóa thành công!");
                         await LoadDataAsync();
                         ClearInputs();
                     }
                     else
                     {
-                        MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        var message = await ApiClientService.ReadErrorAsync(response, "Xóa thất bại!");
+                        Form1.Report(this, message);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
                 }
             }
         }
@@ -185,7 +199,7 @@ namespace MiniSupermarket.WinForms
             }
             catch (Exception)
             {
-                MessageBox.Show("Không tìm thấy kết quả phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Form1.Report(this, "Không tìm thấy kết quả phù hợp!");
             }
         }
 

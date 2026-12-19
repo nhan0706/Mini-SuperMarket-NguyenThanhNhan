@@ -13,14 +13,18 @@ namespace MiniSupermarket.API.Models
 
         [Required(ErrorMessage = "Số điện thoại không được để trống!")]
         [RegularExpression(@"^0\d{9}$", ErrorMessage = "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0!")]
+        [StringLength(15, ErrorMessage = "Số điện thoại không vượt quá 15 ký tự!")]
+        [Microsoft.EntityFrameworkCore.Unicode(false)]
         public string PhoneNumber { get; set; } = string.Empty;
 
-        [StringLength(250, ErrorMessage = "Địa chỉ không được vượt quá 250 ký tự!")]
+        [StringLength(200, ErrorMessage = "Địa chỉ không được vượt quá 200 ký tự!")]
         public string? Address { get; set; }
 
-        [Range(0, 1000000, ErrorMessage = "Điểm tích lũy phải là số nguyên không âm!")]
+        [Range(0, 1000000, ErrorMessage = "Điểm tích lũy phải từ 0 đến 1.000.000!")]
         public int RewardPoints { get; set; } = 0;
 
+        [Required(ErrorMessage = "Hạng thành viên không được để trống!")]
+        [StringLength(50, ErrorMessage = "Hạng thành viên không vượt quá 50 ký tự!")]
         public string MembershipRank { get; set; } = "Chuẩn";
     }
 }

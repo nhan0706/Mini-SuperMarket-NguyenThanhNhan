@@ -44,7 +44,7 @@ namespace MiniSupermarket.WinForms
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(372, 32);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "ĐĂNG NHẬP HỆ THỐNG";
+            lblTitle.Text = "SIÊU THỊ MINI ĐỜI SỐNG XANH";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblUser
@@ -60,7 +60,6 @@ namespace MiniSupermarket.WinForms
             // 
             txtUser.Location = new Point(40, 96);
             txtUser.Name = "txtUser";
-            txtUser.PlaceholderText = "admin hoặc cashier";
             txtUser.Size = new Size(340, 23);
             txtUser.TabIndex = 2;
             // 
@@ -88,7 +87,7 @@ namespace MiniSupermarket.WinForms
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(340, 38);
             btnLogin.TabIndex = 5;
-            btnLogin.Text = "Đăng nhập hệ thống";
+            btnLogin.Text = "Đăng nhập";
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += btnLogin_Click;
             // 
