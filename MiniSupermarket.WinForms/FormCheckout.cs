@@ -31,9 +31,12 @@ internal sealed class FormCheckout : UserControl
     {
         Text = "Lập hóa đơn bán hàng";
         AutoScaleMode = AutoScaleMode.Font;
-        Font = SystemFonts.MessageBoxFont;
+        Font = UiTheme.FontBody();
+        BackColor = UiTheme.CanvasBg;
         ClientSize = new Size(850, 490);
         MinimumSize = new Size(720, 380);
+        UiTheme.StyleGrid(grid);
+        UiTheme.StyleNumeric(quantity);
 
         customer = Selection("Khách hàng", customers.Select(item => new
         {
@@ -59,8 +62,10 @@ internal sealed class FormCheckout : UserControl
 
         var footer = Bar();
         footer.FlowDirection = FlowDirection.RightToLeft;
-        var close = ButtonFor("Bỏ qua", () => Form1.CompleteInline(this, false));
-        var checkout = new Button { Text = "Lưu hóa đơn", MinimumSize = new Size(80, 33), AutoSize = true };
+        var close = ButtonFor("Bỏ qua", () => FormMainShell.CompleteInline(this, false));
+        UiTheme.StyleButton(close, ButtonVariant.Ghost);
+        var checkout = new Button { Text = "Lưu hóa đơn", MinimumSize = new Size(116, 36), AutoSize = true };
+        UiTheme.StyleButton(checkout, ButtonVariant.Primary);
         checkout.Click += async (_, _) => await SaveAsync();
         footer.Controls.AddRange([close, checkout, total]);
 
@@ -82,7 +87,7 @@ internal sealed class FormCheckout : UserControl
         var count = (int)quantity.Value + (previous?.Quantity ?? 0);
         if (count > Math.Min(selected.StockQuantity, 10000))
         {
-            Form1.Report(this, "Số lượng vượt mức tồn kho hiển thị hoặc giới hạn của một hóa đơn.");
+            FormMainShell.Report(this, "Số lượng vượt mức tồn kho hiển thị hoặc giới hạn của một hóa đơn.");
             return;
         }
 
@@ -100,13 +105,13 @@ internal sealed class FormCheckout : UserControl
     {
         if (basket.Count == 0 || customer.SelectedValue is not int customerId)
         {
-            Form1.Report(this, "Vui lòng chọn khách hàng và thêm sản phẩm.");
+            FormMainShell.Report(this, "Vui lòng chọn khách hàng và thêm sản phẩm.");
             return;
         }
 
         layout.Enabled = false;
         UseWaitCursor = true;
-        Form1.SetInlineBusy(this, true);
+        FormMainShell.SetInlineBusy(this, true);
         try
         {
             await ApiClientService.WriteAsync(HttpMethod.Post, "orders", new
@@ -114,11 +119,11 @@ internal sealed class FormCheckout : UserControl
                 customerId, requestId,
                 lines = basket.Select(item => new { item.ProductId, item.Quantity }).ToArray()
             });
-            Form1.CompleteInline(this, true);
+            FormMainShell.CompleteInline(this, true);
         }
         catch (Exception error)
         {
-            Form1.Report(this, error.Message);
+            FormMainShell.Report(this, error.Message);
         }
         finally
         {
@@ -126,7 +131,7 @@ internal sealed class FormCheckout : UserControl
             {
                 layout.Enabled = true;
                 UseWaitCursor = false;
-                Form1.SetInlineBusy(this, false);
+                FormMainShell.SetInlineBusy(this, false);
             }
         }
     }

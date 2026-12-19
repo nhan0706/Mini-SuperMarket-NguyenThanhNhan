@@ -14,7 +14,12 @@ internal sealed class FormUserManagement : ManagementListForm<UserRow>
             if (e.ColumnIndex >= 0 && Grid.Columns[e.ColumnIndex].DataPropertyName == nameof(UserRow.IsActive) &&
                 e.Value is bool active)
             {
-                e.Value = active ? "Hoạt động" : "Đã khóa";
+                e.Value = active ? "● Hoạt động" : "● Đã khóa";
+                if (e.CellStyle is not null)
+                {
+                    e.CellStyle.ForeColor = active ? UiTheme.Primary : UiTheme.Danger;
+                    e.CellStyle.Font = UiTheme.FontSemiBold(9.25F);
+                }
                 e.FormattingApplied = true;
             }
         };
@@ -56,12 +61,12 @@ internal sealed class FormUserManagement : ManagementListForm<UserRow>
                 ? ApiClientService.WriteAsync(HttpMethod.Post, "users", body)
                 : ApiClientService.WriteAsync(HttpMethod.Put, $"users/{item.UserId}", body);
         });
-        if (await Form1.OpenInlineAsync(this, editor)) await ReloadAsync();
+        if (await FormMainShell.OpenInlineAsync(this, editor)) await ReloadAsync();
     }
 
     private async Task DeleteAsync()
     {
-        if (Selected() is not { } item || !await Form1.ConfirmAsync(this, $"Xóa tài khoản {item.Username}?")) return;
+        if (Selected() is not { } item || !await FormMainShell.ConfirmAsync(this, $"Xóa tài khoản {item.Username}?")) return;
 
         await ApiClientService.WriteAsync(HttpMethod.Delete, $"users/{item.UserId}");
         await ReloadAsync();

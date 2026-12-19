@@ -7,23 +7,23 @@ internal static class SupermarketSeedData
 {
     internal static void Configure(ModelBuilder modelBuilder)
     {
-        // Users - Nhân viên (15 bản ghi mẫu)
+        // Users - Nhân viên (15 bản ghi mẫu phân quyền Buổi 4, mật khẩu mặc định: 123456)
         modelBuilder.Entity<User>().HasData(
-            new User { UserId = 1, Username = "admin", FullName = "Nguyễn Minh Tâm", Role = "Admin", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEHSowr57+nDZ+6pgJSaKotdmoRs9ERuWgi1OK4PCCBKjLsfrAprUUnbWuHvETtrM2Q==" },
-            new User { UserId = 2, Username = "cashier", FullName = "Trần Ngọc Hân", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAELrIvOa88URiPE9BfHbCIbSexNMlM2/NZHPOHZjp054negOZs6EMi6pXIRRKY7uu8A==" },
-            new User { UserId = 3, Username = "nhanvien03", FullName = "Đặng Minh Khang", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEIa9nvFoHAo30U/Hze5C8sQlnwr5V6Qe5X5/I18QKfKfqMP+2WYIZWc/q+2N0qpLwg==" },
-            new User { UserId = 4, Username = "nhanvien04", FullName = "Vũ Thị Thanh Trúc", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEByd5gMBO3WhatWPDfp/AzBZ1ROKcbRhZrUw1HruAcXYHOdJZlPXu4vdr3r9x2o4Ng==" },
-            new User { UserId = 5, Username = "nhanvien05", FullName = "Phan Quang Huy", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEN3p6rDlt9qMK5vSJrAqmU0ut8edpDPHDYJZqTaBsayv329fgFCsNwZVhxptOYiMkw==" },
-            new User { UserId = 6, Username = "nhanvien06", FullName = "Nguyễn Thị Hồng Vy", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEIPHMaSwY8Z599HRevBNfYmUelb04RhNOS91TLx+M7QDvaTEAak8WHE2xpgr4uB9+w==" },
-            new User { UserId = 7, Username = "nhanvien07", FullName = "Trần Đức Hòa", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEPk8HJ0YnzP1rCJh+UBQlzvPlFPp3+u+JGsxCG2M7ZbhaaRI5OFWy2FtW1oW5rhokA==" },
-            new User { UserId = 8, Username = "nhanvien08", FullName = "Lê Bảo Ngọc", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEAhEIApwC6JhxSJqrOd2DIb70eaaTL5mbSitG8v6X8exI7IxGrjP2OwLhjv5ysI9OQ==" },
-            new User { UserId = 9, Username = "nhanvien09", FullName = "Phạm Anh Tuấn", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEPmBuKjGlJlIHnmX8N7XCRJcdrNZivZMBthcjPUoGsrGDBPACw7CcyJ37cCYtMGccw==" },
-            new User { UserId = 10, Username = "nhanvien10", FullName = "Huỳnh Mai Phương", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEOWJnHBuGEodPEh+FCcs1wv+u1E8df1SxivLdcjuhHSKOnVIlwNRKIM1dQ0O6yhxqA==" },
-            new User { UserId = 11, Username = "nhanvien11", FullName = "Võ Thành Đạt", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEFGXyp5leR/4EbgeeC7z13/EmNC96Qrzi50mR96C1rGMQPmJ+fC4CbZEeLJFVcPcAQ==" },
-            new User { UserId = 12, Username = "nhanvien12", FullName = "Đỗ Thùy Linh", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEGQFZzJy9TQgJH1bULWD3tRisv+/SBqW0DTv62W4vaL5fl5B8n2tEJ/bA0AAReqBCg==" },
-            new User { UserId = 13, Username = "nhanvien13", FullName = "Bùi Gia Bảo", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEAajZl01HCn4c3co7uK5Ty3S9GEANpyyMqiIb0XTCzSYGa6MVT3NSFv85Mhvd3abqw==" },
-            new User { UserId = 14, Username = "nhanvien14", FullName = "Ngô Khánh An", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEK6NofzpCzEhTT1Ec3n8LY8vbr+xedCWEvMQsRkZrxqMunPCl6mCtfXlMnzCa7h3YA==" },
-            new User { UserId = 15, Username = "nhanvien15", FullName = "Dương Minh Châu", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEOhvyqZmyU8Yr2HQdpGi/KHWHQ1eKNvfZdM9prDvSVcdzv7+7Wu4ho/Bo7QZmSfMtg==" });
+            new User { UserId = 1, Username = "admin01", FullName = "Nguyễn Quản Trị", Role = "Admin", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEHSowr57+nDZ+6pgJSaKotdmoRs9ERuWgi1OK4PCCBKjLsfrAprUUnbWuHvETtrM2Q==" },
+            new User { UserId = 2, Username = "admin02", FullName = "Trần Giám Đốc", Role = "Admin", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAELrIvOa88URiPE9BfHbCIbSexNMlM2/NZHPOHZjp054negOZs6EMi6pXIRRKY7uu8A==" },
+            new User { UserId = 3, Username = "cashier01", FullName = "Lê Thu Ngân", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEIa9nvFoHAo30U/Hze5C8sQlnwr5V6Qe5X5/I18QKfKfqMP+2WYIZWc/q+2N0qpLwg==" },
+            new User { UserId = 4, Username = "cashier02", FullName = "Phạm Bán Hàng", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEByd5gMBO3WhatWPDfp/AzBZ1ROKcbRhZrUw1HruAcXYHOdJZlPXu4vdr3r9x2o4Ng==" },
+            new User { UserId = 5, Username = "cashier03", FullName = "Hoàng Thu Ngân", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEN3p6rDlt9qMK5vSJrAqmU0ut8edpDPHDYJZqTaBsayv329fgFCsNwZVhxptOYiMkw==" },
+            new User { UserId = 6, Username = "cashier04", FullName = "Vũ Thị Quầy", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEIPHMaSwY8Z599HRevBNfYmUelb04RhNOS91TLx+M7QDvaTEAak8WHE2xpgr4uB9+w==" },
+            new User { UserId = 7, Username = "cashier05", FullName = "Đỗ Bán Lẻ", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEPk8HJ0YnzP1rCJh+UBQlzvPlFPp3+u+JGsxCG2M7ZbhaaRI5OFWy2FtW1oW5rhokA==" },
+            new User { UserId = 8, Username = "ware01", FullName = "Ngô Quản Kho", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEAhEIApwC6JhxSJqrOd2DIb70eaaTL5mbSitG8v6X8exI7IxGrjP2OwLhjv5ysI9OQ==" },
+            new User { UserId = 9, Username = "ware02", FullName = "Bùi Kiểm Kê", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEPmBuKjGlJlIHnmX8N7XCRJcdrNZivZMBthcjPUoGsrGDBPACw7CcyJ37cCYtMGccw==" },
+            new User { UserId = 10, Username = "ware03", FullName = "Dương Thủ Kho", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEOWJnHBuGEodPEh+FCcs1wv+u1E8df1SxivLdcjuhHSKOnVIlwNRKIM1dQ0O6yhxqA==" },
+            new User { UserId = 11, Username = "ware04", FullName = "Lý Nhập Hàng", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEFGXyp5leR/4EbgeeC7z13/EmNC96Qrzi50mR96C1rGMQPmJ+fC4CbZEeLJFVcPcAQ==" },
+            new User { UserId = 12, Username = "admin_backup", FullName = "Đặng Hỗ Trợ", Role = "Admin", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEGQFZzJy9TQgJH1bULWD3tRisv+/SBqW0DTv62W4vaL5fl5B8n2tEJ/bA0AAReqBCg==" },
+            new User { UserId = 13, Username = "cashier06", FullName = "Hồ Ca Chiều", Role = "Cashier", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEAajZl01HCn4c3co7uK5Ty3S9GEANpyyMqiIb0XTCzSYGa6MVT3NSFv85Mhvd3abqw==" },
+            new User { UserId = 14, Username = "ware05", FullName = "Trương Vận Chuyển", Role = "Warehouse", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEK6NofzpCzEhTT1Ec3n8LY8vbr+xedCWEvMQsRkZrxqMunPCl6mCtfXlMnzCa7h3YA==" },
+            new User { UserId = 15, Username = "supervisor", FullName = "Mai Giám Sát", Role = "Admin", IsActive = true, PasswordHash = "AQAAAAIAAYagAAAAEOhvyqZmyU8Yr2HQdpGi/KHWHQ1eKNvfZdM9prDvSVcdzv7+7Wu4ho/Bo7QZmSfMtg==" });
 
         // Categories - Nhóm hàng (15 bản ghi mẫu theo chủ đề Đời Sống Xanh)
         modelBuilder.Entity<Category>().HasData(
@@ -81,21 +81,21 @@ internal static class SupermarketSeedData
 
         // Orders - Hóa đơn (15 bản ghi mẫu)
         modelBuilder.Entity<Order>().HasData(
-            new Order { OrderId = 1, OrderCode = "HD-MAU-001", CreatedDate = new DateTime(2026, 10, 1, 9, 0, 0), CustomerId = 1, CashierUsername = "cashier", TotalItems = 2, FinalAmount = 56000m, RewardPoints = 5 },
-            new Order { OrderId = 2, OrderCode = "HD-MAU-002", CreatedDate = new DateTime(2026, 10, 1, 10, 0, 0), CustomerId = 2, CashierUsername = "cashier", TotalItems = 3, FinalAmount = 126000m, RewardPoints = 12 },
-            new Order { OrderId = 3, OrderCode = "HD-MAU-003", CreatedDate = new DateTime(2026, 10, 1, 11, 0, 0), CustomerId = 3, CashierUsername = "cashier", TotalItems = 1, FinalAmount = 65000m, RewardPoints = 6 },
-            new Order { OrderId = 4, OrderCode = "HD-MAU-004", CreatedDate = new DateTime(2026, 10, 1, 12, 0, 0), CustomerId = 4, CashierUsername = "cashier", TotalItems = 2, FinalAmount = 118000m, RewardPoints = 11 },
-            new Order { OrderId = 5, OrderCode = "HD-MAU-005", CreatedDate = new DateTime(2026, 10, 1, 13, 0, 0), CustomerId = 5, CashierUsername = "cashier", TotalItems = 3, FinalAmount = 225000m, RewardPoints = 22 },
-            new Order { OrderId = 6, OrderCode = "HD-MAU-006", CreatedDate = new DateTime(2026, 10, 1, 14, 0, 0), CustomerId = 6, CashierUsername = "cashier", TotalItems = 1, FinalAmount = 18000m, RewardPoints = 1 },
-            new Order { OrderId = 7, OrderCode = "HD-MAU-007", CreatedDate = new DateTime(2026, 10, 1, 15, 0, 0), CustomerId = 7, CashierUsername = "cashier", TotalItems = 2, FinalAmount = 178000m, RewardPoints = 17 },
-            new Order { OrderId = 8, OrderCode = "HD-MAU-008", CreatedDate = new DateTime(2026, 10, 1, 16, 0, 0), CustomerId = 8, CashierUsername = "cashier", TotalItems = 3, FinalAmount = 162000m, RewardPoints = 16 },
-            new Order { OrderId = 9, OrderCode = "HD-MAU-009", CreatedDate = new DateTime(2026, 10, 1, 17, 0, 0), CustomerId = 9, CashierUsername = "cashier", TotalItems = 1, FinalAmount = 36000m, RewardPoints = 3 },
-            new Order { OrderId = 10, OrderCode = "HD-MAU-010", CreatedDate = new DateTime(2026, 10, 1, 18, 0, 0), CustomerId = 10, CashierUsername = "cashier", TotalItems = 2, FinalAmount = 64000m, RewardPoints = 6 },
-            new Order { OrderId = 11, OrderCode = "HD-MAU-011", CreatedDate = new DateTime(2026, 10, 1, 19, 0, 0), CustomerId = 11, CashierUsername = "cashier", TotalItems = 3, FinalAmount = 144000m, RewardPoints = 14 },
-            new Order { OrderId = 12, OrderCode = "HD-MAU-012", CreatedDate = new DateTime(2026, 10, 1, 20, 0, 0), CustomerId = 12, CashierUsername = "cashier", TotalItems = 1, FinalAmount = 45000m, RewardPoints = 4 },
-            new Order { OrderId = 13, OrderCode = "HD-MAU-013", CreatedDate = new DateTime(2026, 10, 1, 21, 0, 0), CustomerId = 13, CashierUsername = "cashier", TotalItems = 2, FinalAmount = 144000m, RewardPoints = 14 },
-            new Order { OrderId = 14, OrderCode = "HD-MAU-014", CreatedDate = new DateTime(2026, 10, 1, 22, 0, 0), CustomerId = 14, CashierUsername = "cashier", TotalItems = 3, FinalAmount = 117000m, RewardPoints = 11 },
-            new Order { OrderId = 15, OrderCode = "HD-MAU-015", CreatedDate = new DateTime(2026, 10, 1, 23, 0, 0), CustomerId = 15, CashierUsername = "cashier", TotalItems = 1, FinalAmount = 68000m, RewardPoints = 6 });
+            new Order { OrderId = 1, OrderCode = "HD-MAU-001", CreatedDate = new DateTime(2026, 10, 1, 9, 0, 0), CustomerId = 1, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 56000m, RewardPoints = 5 },
+            new Order { OrderId = 2, OrderCode = "HD-MAU-002", CreatedDate = new DateTime(2026, 10, 1, 10, 0, 0), CustomerId = 2, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 126000m, RewardPoints = 12 },
+            new Order { OrderId = 3, OrderCode = "HD-MAU-003", CreatedDate = new DateTime(2026, 10, 1, 11, 0, 0), CustomerId = 3, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 65000m, RewardPoints = 6 },
+            new Order { OrderId = 4, OrderCode = "HD-MAU-004", CreatedDate = new DateTime(2026, 10, 1, 12, 0, 0), CustomerId = 4, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 118000m, RewardPoints = 11 },
+            new Order { OrderId = 5, OrderCode = "HD-MAU-005", CreatedDate = new DateTime(2026, 10, 1, 13, 0, 0), CustomerId = 5, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 225000m, RewardPoints = 22 },
+            new Order { OrderId = 6, OrderCode = "HD-MAU-006", CreatedDate = new DateTime(2026, 10, 1, 14, 0, 0), CustomerId = 6, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 18000m, RewardPoints = 1 },
+            new Order { OrderId = 7, OrderCode = "HD-MAU-007", CreatedDate = new DateTime(2026, 10, 1, 15, 0, 0), CustomerId = 7, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 178000m, RewardPoints = 17 },
+            new Order { OrderId = 8, OrderCode = "HD-MAU-008", CreatedDate = new DateTime(2026, 10, 1, 16, 0, 0), CustomerId = 8, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 162000m, RewardPoints = 16 },
+            new Order { OrderId = 9, OrderCode = "HD-MAU-009", CreatedDate = new DateTime(2026, 10, 1, 17, 0, 0), CustomerId = 9, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 36000m, RewardPoints = 3 },
+            new Order { OrderId = 10, OrderCode = "HD-MAU-010", CreatedDate = new DateTime(2026, 10, 1, 18, 0, 0), CustomerId = 10, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 64000m, RewardPoints = 6 },
+            new Order { OrderId = 11, OrderCode = "HD-MAU-011", CreatedDate = new DateTime(2026, 10, 1, 19, 0, 0), CustomerId = 11, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 144000m, RewardPoints = 14 },
+            new Order { OrderId = 12, OrderCode = "HD-MAU-012", CreatedDate = new DateTime(2026, 10, 1, 20, 0, 0), CustomerId = 12, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 45000m, RewardPoints = 4 },
+            new Order { OrderId = 13, OrderCode = "HD-MAU-013", CreatedDate = new DateTime(2026, 10, 1, 21, 0, 0), CustomerId = 13, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 144000m, RewardPoints = 14 },
+            new Order { OrderId = 14, OrderCode = "HD-MAU-014", CreatedDate = new DateTime(2026, 10, 1, 22, 0, 0), CustomerId = 14, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 117000m, RewardPoints = 11 },
+            new Order { OrderId = 15, OrderCode = "HD-MAU-015", CreatedDate = new DateTime(2026, 10, 1, 23, 0, 0), CustomerId = 15, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 68000m, RewardPoints = 6 });
 
         // OrderDetails - Chi tiết hóa đơn (15 bản ghi mẫu)
         modelBuilder.Entity<OrderDetail>().HasData(

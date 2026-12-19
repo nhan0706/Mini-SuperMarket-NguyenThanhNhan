@@ -28,6 +28,15 @@ public class CustomersController(SupermarketDbContext database) : ControllerBase
         return item is null ? NotFound(new { message = "Không tìm thấy khách hàng!" }) : Ok(item);
     }
 
+    [HttpGet("phone/{phoneNumber}")]
+    public async Task<IActionResult> GetByPhone(string phoneNumber, CancellationToken cancellationToken)
+    {
+        var phone = phoneNumber.Trim();
+        var item = await database.Customers.AsNoTracking()
+            .SingleOrDefaultAsync(customer => customer.PhoneNumber == phone, cancellationToken);
+        return item is null ? NotFound(new { message = "Không tìm thấy khách hàng với số điện thoại này!" }) : Ok(item);
+    }
+
     [HttpGet("search")]
     public async Task<IActionResult> Search([FromQuery] string? keyword, CancellationToken cancellationToken)
     {
@@ -44,11 +53,17 @@ public class CustomersController(SupermarketDbContext database) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Cashier")]
     public async Task<IActionResult> Create(Customer customer, CancellationToken cancellationToken)
     {
         customer.CustomerId = 0;
         customer.CustomerName = customer.CustomerName.Trim();
+        if (!User.IsInRole("Admin"))
+        {
+            // Thu ngân chỉ đăng ký khách hàng mới với 0 điểm và hạng Chuẩn
+            customer.RewardPoints = 0;
+            customer.MembershipRank = "Chuẩn";
+        }
         database.Customers.Add(customer);
         try
         {
@@ -63,7 +78,7 @@ public class CustomersController(SupermarketDbContext database) : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Cashier")]
     public async Task<IActionResult> Update(int id, Customer changes, CancellationToken cancellationToken)
     {
         var customer = await database.Customers.FindAsync([id], cancellationToken);
@@ -75,8 +90,12 @@ public class CustomersController(SupermarketDbContext database) : ControllerBase
         customer.CustomerName = changes.CustomerName.Trim();
         customer.PhoneNumber = changes.PhoneNumber;
         customer.Address = changes.Address;
-        customer.RewardPoints = changes.RewardPoints;
-        customer.MembershipRank = changes.MembershipRank;
+        if (User.IsInRole("Admin"))
+        {
+            // Chỉ Admin được điều chỉnh tay điểm tích lũy và hạng thành viên
+            customer.RewardPoints = changes.RewardPoints;
+            customer.MembershipRank = changes.MembershipRank;
+        }
         try
         {
             await database.SaveChangesAsync(cancellationToken);

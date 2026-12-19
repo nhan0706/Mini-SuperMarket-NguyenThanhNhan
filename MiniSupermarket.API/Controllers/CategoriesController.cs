@@ -44,7 +44,7 @@ public class CategoriesController(SupermarketDbContext database) : ControllerBas
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Warehouse")]
     public async Task<IActionResult> Create(Category category, CancellationToken cancellationToken)
     {
         category.CategoryId = 0;
@@ -63,7 +63,7 @@ public class CategoriesController(SupermarketDbContext database) : ControllerBas
     }
 
     [HttpPut("{id:int}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Warehouse")]
     public async Task<IActionResult> Update(int id, Category changes, CancellationToken cancellationToken)
     {
         var category = await database.Categories.FindAsync([id], cancellationToken);
