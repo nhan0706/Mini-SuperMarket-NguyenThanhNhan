@@ -375,7 +375,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 1,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
                             FinalAmount = 56000m,
@@ -386,7 +386,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 2,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 2,
                             FinalAmount = 126000m,
@@ -397,7 +397,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 3,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 11, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 3,
                             FinalAmount = 65000m,
@@ -408,7 +408,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 4,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 12, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 118000m,
@@ -419,7 +419,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 5,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 13, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 5,
                             FinalAmount = 225000m,
@@ -430,7 +430,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 6,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 14, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 6,
                             FinalAmount = 18000m,
@@ -441,7 +441,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 7,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 7,
                             FinalAmount = 178000m,
@@ -452,7 +452,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 8,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 16, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 8,
                             FinalAmount = 162000m,
@@ -463,7 +463,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 9,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 17, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 9,
                             FinalAmount = 36000m,
@@ -474,7 +474,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 10,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 18, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 10,
                             FinalAmount = 64000m,
@@ -485,7 +485,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 11,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 19, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 11,
                             FinalAmount = 144000m,
@@ -496,7 +496,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 12,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 20, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 12,
                             FinalAmount = 45000m,
@@ -507,7 +507,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 13,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 21, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 13,
                             FinalAmount = 144000m,
@@ -518,7 +518,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 14,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 22, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 14,
                             FinalAmount = 117000m,
@@ -529,7 +529,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 15,
-                            CashierUsername = "cashier",
+                            CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 10, 1, 23, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 15,
                             FinalAmount = 68000m,
@@ -934,137 +934,137 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             UserId = 1,
-                            FullName = "Nguyễn Minh Tâm",
+                            FullName = "Nguyễn Quản Trị",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEHSowr57+nDZ+6pgJSaKotdmoRs9ERuWgi1OK4PCCBKjLsfrAprUUnbWuHvETtrM2Q==",
                             Role = "Admin",
-                            Username = "admin"
+                            Username = "admin01"
                         },
                         new
                         {
                             UserId = 2,
-                            FullName = "Trần Ngọc Hân",
+                            FullName = "Trần Giám Đốc",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAELrIvOa88URiPE9BfHbCIbSexNMlM2/NZHPOHZjp054negOZs6EMi6pXIRRKY7uu8A==",
-                            Role = "Cashier",
-                            Username = "cashier"
+                            Role = "Admin",
+                            Username = "admin02"
                         },
                         new
                         {
                             UserId = 3,
-                            FullName = "Đặng Minh Khang",
+                            FullName = "Lê Thu Ngân",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEIa9nvFoHAo30U/Hze5C8sQlnwr5V6Qe5X5/I18QKfKfqMP+2WYIZWc/q+2N0qpLwg==",
                             Role = "Cashier",
-                            Username = "nhanvien03"
+                            Username = "cashier01"
                         },
                         new
                         {
                             UserId = 4,
-                            FullName = "Vũ Thị Thanh Trúc",
+                            FullName = "Phạm Bán Hàng",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEByd5gMBO3WhatWPDfp/AzBZ1ROKcbRhZrUw1HruAcXYHOdJZlPXu4vdr3r9x2o4Ng==",
-                            Role = "Warehouse",
-                            Username = "nhanvien04"
+                            Role = "Cashier",
+                            Username = "cashier02"
                         },
                         new
                         {
                             UserId = 5,
-                            FullName = "Phan Quang Huy",
+                            FullName = "Hoàng Thu Ngân",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEN3p6rDlt9qMK5vSJrAqmU0ut8edpDPHDYJZqTaBsayv329fgFCsNwZVhxptOYiMkw==",
                             Role = "Cashier",
-                            Username = "nhanvien05"
+                            Username = "cashier03"
                         },
                         new
                         {
                             UserId = 6,
-                            FullName = "Nguyễn Thị Hồng Vy",
+                            FullName = "Vũ Thị Quầy",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEIPHMaSwY8Z599HRevBNfYmUelb04RhNOS91TLx+M7QDvaTEAak8WHE2xpgr4uB9+w==",
-                            Role = "Warehouse",
-                            Username = "nhanvien06"
+                            Role = "Cashier",
+                            Username = "cashier04"
                         },
                         new
                         {
                             UserId = 7,
-                            FullName = "Trần Đức Hòa",
+                            FullName = "Đỗ Bán Lẻ",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEPk8HJ0YnzP1rCJh+UBQlzvPlFPp3+u+JGsxCG2M7ZbhaaRI5OFWy2FtW1oW5rhokA==",
                             Role = "Cashier",
-                            Username = "nhanvien07"
+                            Username = "cashier05"
                         },
                         new
                         {
                             UserId = 8,
-                            FullName = "Lê Bảo Ngọc",
+                            FullName = "Ngô Quản Kho",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEAhEIApwC6JhxSJqrOd2DIb70eaaTL5mbSitG8v6X8exI7IxGrjP2OwLhjv5ysI9OQ==",
                             Role = "Warehouse",
-                            Username = "nhanvien08"
+                            Username = "ware01"
                         },
                         new
                         {
                             UserId = 9,
-                            FullName = "Phạm Anh Tuấn",
+                            FullName = "Bùi Kiểm Kê",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEPmBuKjGlJlIHnmX8N7XCRJcdrNZivZMBthcjPUoGsrGDBPACw7CcyJ37cCYtMGccw==",
-                            Role = "Cashier",
-                            Username = "nhanvien09"
+                            Role = "Warehouse",
+                            Username = "ware02"
                         },
                         new
                         {
                             UserId = 10,
-                            FullName = "Huỳnh Mai Phương",
+                            FullName = "Dương Thủ Kho",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEOWJnHBuGEodPEh+FCcs1wv+u1E8df1SxivLdcjuhHSKOnVIlwNRKIM1dQ0O6yhxqA==",
                             Role = "Warehouse",
-                            Username = "nhanvien10"
+                            Username = "ware03"
                         },
                         new
                         {
                             UserId = 11,
-                            FullName = "Võ Thành Đạt",
+                            FullName = "Lý Nhập Hàng",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEFGXyp5leR/4EbgeeC7z13/EmNC96Qrzi50mR96C1rGMQPmJ+fC4CbZEeLJFVcPcAQ==",
-                            Role = "Cashier",
-                            Username = "nhanvien11"
+                            Role = "Warehouse",
+                            Username = "ware04"
                         },
                         new
                         {
                             UserId = 12,
-                            FullName = "Đỗ Thùy Linh",
+                            FullName = "Đặng Hỗ Trợ",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEGQFZzJy9TQgJH1bULWD3tRisv+/SBqW0DTv62W4vaL5fl5B8n2tEJ/bA0AAReqBCg==",
-                            Role = "Warehouse",
-                            Username = "nhanvien12"
+                            Role = "Admin",
+                            Username = "admin_backup"
                         },
                         new
                         {
                             UserId = 13,
-                            FullName = "Bùi Gia Bảo",
+                            FullName = "Hồ Ca Chiều",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEAajZl01HCn4c3co7uK5Ty3S9GEANpyyMqiIb0XTCzSYGa6MVT3NSFv85Mhvd3abqw==",
                             Role = "Cashier",
-                            Username = "nhanvien13"
+                            Username = "cashier06"
                         },
                         new
                         {
                             UserId = 14,
-                            FullName = "Ngô Khánh An",
+                            FullName = "Trương Vận Chuyển",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEK6NofzpCzEhTT1Ec3n8LY8vbr+xedCWEvMQsRkZrxqMunPCl6mCtfXlMnzCa7h3YA==",
                             Role = "Warehouse",
-                            Username = "nhanvien14"
+                            Username = "ware05"
                         },
                         new
                         {
                             UserId = 15,
-                            FullName = "Dương Minh Châu",
+                            FullName = "Mai Giám Sát",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEOhvyqZmyU8Yr2HQdpGi/KHWHQ1eKNvfZdM9prDvSVcdzv7+7Wu4ho/Bo7QZmSfMtg==",
-                            Role = "Cashier",
-                            Username = "nhanvien15"
+                            Role = "Admin",
+                            Username = "supervisor"
                         });
                 });
 

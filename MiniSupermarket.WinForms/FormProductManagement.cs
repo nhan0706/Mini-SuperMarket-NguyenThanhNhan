@@ -2,6 +2,16 @@ namespace MiniSupermarket.WinForms;
 
 internal sealed class FormProductManagement : ManagementListForm<ProductRow>
 {
+    private readonly ComboBox cboFilterCategory = new()
+    {
+        DropDownStyle = ComboBoxStyle.DropDownList,
+        Width = 200,
+        Margin = new Padding(3, 8, 8, 3),
+        AccessibleName = "Lọc theo nhóm hàng"
+    };
+
+    private bool suppressFilterChange;
+
     internal FormProductManagement() : base("Sản phẩm và tồn kho", keyword => $"products?keyword={keyword}", "Tên hoặc mã vạch")
     {
         AddColumn(nameof(ProductRow.ProductId), "Mã SP", 65);
@@ -11,15 +21,70 @@ internal sealed class FormProductManagement : ManagementListForm<ProductRow>
         AddColumn(nameof(ProductRow.Price), "Giá bán", 90, "N2");
         AddColumn(nameof(ProductRow.StockQuantity), "Tồn kho", 60);
 
-        if (SessionManager.CurrentRole == "Admin")
+        AddFilterControl(new Label { Text = "Nhóm hàng", AutoSize = true, Margin = new Padding(6, 11, 4, 3) });
+        AddFilterControl(cboFilterCategory);
+        cboFilterCategory.DisplayMember = nameof(CategoryDto.CategoryName);
+        cboFilterCategory.ValueMember = nameof(CategoryDto.CategoryId);
+        cboFilterCategory.SelectedIndexChanged += async (_, _) =>
+        {
+            if (!suppressFilterChange) await PerformAsync(ReloadAsync);
+        };
+
+        if (SessionManager.CurrentRole is "Admin" or "Warehouse")
         {
             AddAction("Thêm", () => EditAsync(null));
             AddAction("Sửa", async () => { if (Selected() is { } item) await EditAsync(item); });
+            AddAction("Điều chỉnh tồn", AdjustAsync);
+        }
+        if (SessionManager.CurrentRole == "Admin")
+        {
             AddAction("Xóa", DeleteAsync);
         }
-        if (SessionManager.CurrentRole is "Admin" or "Warehouse")
+
+        Load += async (_, _) => await LoadCategoryFilterAsync();
+    }
+
+    protected override string BuildEndpoint(string encodedKeyword)
+    {
+        if (cboFilterCategory.SelectedItem is CategoryDto { CategoryId: > 0 } selectedCategory)
         {
-            AddAction("Điều chỉnh tồn", AdjustAsync);
+            return $"products?keyword={encodedKeyword}&categoryId={selectedCategory.CategoryId}";
+        }
+        return $"products?keyword={encodedKeyword}";
+    }
+
+    protected override void OnResetFilters()
+    {
+        if (cboFilterCategory.Items.Count > 0)
+        {
+            suppressFilterChange = true;
+            cboFilterCategory.SelectedIndex = 0;
+            suppressFilterChange = false;
+        }
+    }
+
+    private async Task LoadCategoryFilterAsync()
+    {
+        try
+        {
+            var categories = await ApiClientService.ReadAsync<List<CategoryDto>>("categories");
+            if (IsDisposed) return;
+
+            var options = new List<CategoryDto>
+            {
+                new() { CategoryId = 0, CategoryName = "Tất cả nhóm hàng" }
+            };
+            options.AddRange(categories);
+
+            suppressFilterChange = true;
+            cboFilterCategory.DataSource = options;
+            cboFilterCategory.SelectedIndex = 0;
+            suppressFilterChange = false;
+        }
+        catch (Exception ex)
+        {
+            suppressFilterChange = false;
+            FormMainShell.Report(this, "Không thể tải danh sách nhóm hàng: " + ex.Message);
         }
     }
 
@@ -36,9 +101,10 @@ internal sealed class FormProductManagement : ManagementListForm<ProductRow>
             DropDownStyle = ComboBoxStyle.DropDownList, DisplayMember = nameof(CategoryDto.CategoryName), DataSource = categories
         });
         if (item is not null) category.SelectedItem = categories.Find(entry => entry.CategoryId == item.CategoryId);
-        var price = editor.AddField("Giá bán (₫)", PriceInput(item?.Price ?? 0));
-        var stock = new NumericUpDown { Maximum = int.MaxValue, ThousandsSeparator = true };
-        if (item is null) editor.AddField("Tồn kho ban đầu", stock);
+        var isAdmin = SessionManager.CurrentRole == "Admin";
+        var canEditPrice = item is null || isAdmin;
+        var price = canEditPrice ? editor.AddField("Giá bán (₫)", PriceInput(item?.Price ?? 0)) : null;
+        var stock = item is null ? editor.AddField("Tồn kho ban đầu", new NumericUpDown { Maximum = int.MaxValue, ThousandsSeparator = true }) : null;
 
         editor.ConfigureSave(() =>
         {
@@ -47,13 +113,13 @@ internal sealed class FormProductManagement : ManagementListForm<ProductRow>
             var body = new
             {
                 productName = name.Text.Trim(), barcode = barcode.Text.Trim(), selectedCategory.CategoryId,
-                price = price.Value, stockQuantity = (int)stock.Value
+                price = price?.Value ?? item!.Price, stockQuantity = (int)(stock?.Value ?? 0)
             };
             return item is null
                 ? ApiClientService.WriteAsync(HttpMethod.Post, "products", body)
                 : ApiClientService.WriteAsync(HttpMethod.Put, $"products/{item.ProductId}", body);
         });
-        if (await Form1.OpenInlineAsync(this, editor)) await ReloadAsync();
+        if (await FormMainShell.OpenInlineAsync(this, editor)) await ReloadAsync();
     }
 
     private async Task AdjustAsync()
@@ -66,12 +132,12 @@ internal sealed class FormProductManagement : ManagementListForm<ProductRow>
         });
         editor.ConfigureSave(() => ApiClientService.WriteAsync(HttpMethod.Post,
             $"products/{item.ProductId}/stock", new { delta = (int)delta.Value }));
-        if (await Form1.OpenInlineAsync(this, editor)) await ReloadAsync();
+        if (await FormMainShell.OpenInlineAsync(this, editor)) await ReloadAsync();
     }
 
     private async Task DeleteAsync()
     {
-        if (Selected() is not { } item || !await Form1.ConfirmAsync(this, $"Xóa sản phẩm {item.ProductName}?")) return;
+        if (Selected() is not { } item || !await FormMainShell.ConfirmAsync(this, $"Xóa sản phẩm {item.ProductName}?")) return;
 
         await ApiClientService.WriteAsync(HttpMethod.Delete, $"products/{item.ProductId}");
         await ReloadAsync();

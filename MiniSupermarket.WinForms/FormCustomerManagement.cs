@@ -36,12 +36,19 @@ namespace MiniSupermarket.WinForms
         // Tự động tải danh sách khách hàng và phân quyền giao diện khi mở Form
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
-            var canManage = SessionManager.CurrentRole == "Admin";
-            btnAdd.Enabled = canManage;
-            btnUpdate.Enabled = canManage;
-            btnDelete.Enabled = canManage;
+            var isAdmin = SessionManager.CurrentRole == "Admin";
+            var canEditProfile = SessionManager.CurrentRole is "Admin" or "Cashier";
 
-            // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
+            btnAdd.Visible = btnAdd.Enabled = canEditProfile;
+            btnUpdate.Visible = btnUpdate.Enabled = canEditProfile;
+            btnDelete.Visible = btnDelete.Enabled = isAdmin;
+
+            // Chỉ Admin được chỉnh tay điểm & hạng thẻ; Thu ngân xem trực tiếp trên bảng và chỉ thấy các trường được sửa
+            lblRewardPoints.Visible = isAdmin;
+            txtRewardPoints.Visible = isAdmin;
+            lblMembershipRank.Visible = isAdmin;
+            cboMembershipRank.Visible = isAdmin;
+
             this.Text = $"Quản lý Khách hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
 
             if (cboMembershipRank.Items.Count > 0 && cboMembershipRank.SelectedIndex < 0)
@@ -60,10 +67,11 @@ namespace MiniSupermarket.WinForms
                 using var client = GetAuthenticatedClient();
                 var customers = await client.GetFromJsonAsync<List<CustomerDto>>("customers");
                 dgvCustomers.DataSource = customers;
+                ApplyColumnHeaders();
             }
             catch (Exception ex)
             {
-                Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
+                FormMainShell.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
             }
         }
 
@@ -108,19 +116,19 @@ namespace MiniSupermarket.WinForms
                 var response = await client.PostAsJsonAsync("customers", newCustomer);
                 if (response.IsSuccessStatusCode)
                 {
-                    Form1.Report(this, "Thêm khách hàng mới thành công!");
+                    FormMainShell.Report(this, "Thêm khách hàng mới thành công!");
                     await LoadCustomersAsync();
                     ClearInputs();
                 }
                 else
                 {
                     var message = await ApiClientService.ReadErrorAsync(response, "Thêm mới thất bại!");
-                    Form1.Report(this, message);
+                    FormMainShell.Report(this, message);
                 }
             }
             catch (Exception ex)
             {
-                Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
+                FormMainShell.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
             }
         }
 
@@ -129,7 +137,7 @@ namespace MiniSupermarket.WinForms
         {
             if (string.IsNullOrEmpty(txtCustomerId.Text))
             {
-                Form1.Report(this, "Vui lòng chọn khách hàng cần sửa!");
+                FormMainShell.Report(this, "Vui lòng chọn khách hàng cần sửa!");
                 return;
             }
 
@@ -152,19 +160,19 @@ namespace MiniSupermarket.WinForms
                 var response = await client.PutAsJsonAsync($"customers/{id}", updateCustomer);
                 if (response.IsSuccessStatusCode)
                 {
-                    Form1.Report(this, "Cập nhật khách hàng thành công!");
+                    FormMainShell.Report(this, "Cập nhật khách hàng thành công!");
                     await LoadCustomersAsync();
                     ClearInputs();
                 }
                 else
                 {
                     var message = await ApiClientService.ReadErrorAsync(response, "Cập nhật thất bại!");
-                    Form1.Report(this, message);
+                    FormMainShell.Report(this, message);
                 }
             }
             catch (Exception ex)
             {
-                Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
+                FormMainShell.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
             }
         }
 
@@ -173,12 +181,12 @@ namespace MiniSupermarket.WinForms
         {
             if (string.IsNullOrEmpty(txtCustomerId.Text))
             {
-                Form1.Report(this, "Vui lòng chọn khách hàng cần xóa!");
+                FormMainShell.Report(this, "Vui lòng chọn khách hàng cần xóa!");
                 return;
             }
 
             int id = int.Parse(txtCustomerId.Text);
-            if (await Form1.ConfirmAsync(this, $"Bạn có chắc muốn xóa khách hàng ID = {id}?"))
+            if (await FormMainShell.ConfirmAsync(this, $"Bạn có chắc muốn xóa khách hàng ID = {id}?"))
             {
                 try
                 {
@@ -186,19 +194,19 @@ namespace MiniSupermarket.WinForms
                     var response = await client.DeleteAsync($"customers/{id}");
                     if (response.IsSuccessStatusCode)
                     {
-                        Form1.Report(this, "Xóa khách hàng thành công!");
+                        FormMainShell.Report(this, "Xóa khách hàng thành công!");
                         await LoadCustomersAsync();
                         ClearInputs();
                     }
                     else
                     {
                         var message = await ApiClientService.ReadErrorAsync(response, "Xóa thất bại!");
-                        Form1.Report(this, message);
+                        FormMainShell.Report(this, message);
                     }
                 }
                 catch (Exception ex)
                 {
-                    Form1.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
+                    FormMainShell.Report(this, "Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message);
                 }
             }
         }
@@ -221,7 +229,7 @@ namespace MiniSupermarket.WinForms
             }
             catch (Exception)
             {
-                Form1.Report(this, "Không tìm thấy khách hàng phù hợp!");
+                FormMainShell.Report(this, "Không tìm thấy khách hàng phù hợp!");
             }
         }
 
@@ -237,6 +245,16 @@ namespace MiniSupermarket.WinForms
             {
                 cboMembershipRank.SelectedIndex = 0;
             }
+        }
+
+        private void ApplyColumnHeaders()
+        {
+            if (dgvCustomers.Columns["CustomerId"] is { } idCol) { idCol.HeaderText = "Mã KH"; idCol.FillWeight = 48; }
+            if (dgvCustomers.Columns["CustomerName"] is { } nameCol) { nameCol.HeaderText = "Họ tên"; nameCol.FillWeight = 115; }
+            if (dgvCustomers.Columns["PhoneNumber"] is { } phoneCol) { phoneCol.HeaderText = "Số điện thoại"; phoneCol.FillWeight = 95; }
+            if (dgvCustomers.Columns["Address"] is { } addrCol) { addrCol.HeaderText = "Địa chỉ"; addrCol.FillWeight = 145; }
+            if (dgvCustomers.Columns["RewardPoints"] is { } ptsCol) { ptsCol.HeaderText = "Điểm"; ptsCol.FillWeight = 55; }
+            if (dgvCustomers.Columns["MembershipRank"] is { } rankCol) { rankCol.HeaderText = "Hạng thẻ"; rankCol.FillWeight = 72; }
         }
     }
 

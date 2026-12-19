@@ -37,6 +37,45 @@ public class OrdersController(SupermarketDbContext database) : ControllerBase
         return order is null ? NotFound() : Ok(order);
     }
 
+    [HttpGet("quick-report")]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult<QuickReportResponse>> GetQuickReport(DateTime? date, CancellationToken token)
+    {
+        var targetDate = (date ?? DateTime.Today).Date;
+        var nextDate = targetDate.AddDays(1);
+
+        var dayOrders = database.Orders.AsNoTracking()
+            .Where(order => order.CreatedDate >= targetDate && order.CreatedDate < nextDate);
+
+        var orders = await dayOrders
+            .OrderByDescending(order => order.OrderId)
+            .ToListAsync(token);
+
+        var totalOrders = orders.Count;
+        var totalRevenue = orders.Sum(order => order.FinalAmount);
+
+        var bestSeller = await (
+            from detail in database.OrderDetails.AsNoTracking()
+            join order in dayOrders on detail.OrderId equals order.OrderId
+            join product in database.Products.AsNoTracking() on detail.ProductId equals product.ProductId
+            group detail by new { product.ProductId, product.ProductName } into grouped
+            orderby grouped.Sum(item => item.Quantity) descending
+            select new
+            {
+                grouped.Key.ProductName,
+                Quantity = grouped.Sum(item => item.Quantity)
+            })
+            .FirstOrDefaultAsync(token);
+
+        return Ok(new QuickReportResponse(
+            targetDate,
+            totalOrders,
+            totalRevenue,
+            bestSeller?.ProductName ?? "Chưa có dữ liệu",
+            bestSeller?.Quantity ?? 0,
+            orders));
+    }
+
     [HttpPost]
     public async Task<ActionResult<Order>> Checkout(CheckoutRequest request, CancellationToken token)
     {

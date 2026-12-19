@@ -35,8 +35,17 @@ public class ProductsController(SupermarketDbContext database) : ControllerBase
         return item is null ? NotFound() : Ok(item);
     }
 
+    [HttpGet("barcode/{barcode}")]
+    public async Task<ActionResult<Product>> GetByBarcode(string barcode, CancellationToken token)
+    {
+        var code = barcode.Trim();
+        var item = await database.Products.AsNoTracking()
+            .SingleOrDefaultAsync(product => product.Barcode == code, token);
+        return item is null ? NotFound(new { message = "Không tìm thấy sản phẩm có mã vạch này!" }) : Ok(item);
+    }
+
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Warehouse")]
     public async Task<ActionResult<Product>> Create(Product input, CancellationToken token)
     {
         var item = new Product
@@ -55,16 +64,25 @@ public class ProductsController(SupermarketDbContext database) : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Warehouse")]
     public async Task<IActionResult> Update(int id, ProductChanges input, CancellationToken token)
     {
         var item = await database.Products.FindAsync([id], token);
         if (item is null) return NotFound();
 
+        if (!User.IsInRole("Admin") && input.Price != item.Price)
+        {
+            return StatusCode(StatusCodes.Status403Forbidden,
+                new { message = "Chỉ quản trị viên (Admin) mới có quyền thay đổi giá bán sản phẩm!" });
+        }
+
         item.Barcode = input.Barcode.Trim();
         item.ProductName = input.ProductName.Trim();
         item.CategoryId = input.CategoryId;
-        item.Price = input.Price;
+        if (User.IsInRole("Admin"))
+        {
+            item.Price = input.Price;
+        }
 
         return await SaveProductAsync(token) ?? NoContent();
     }

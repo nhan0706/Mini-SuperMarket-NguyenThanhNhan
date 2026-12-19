@@ -1,25 +1,40 @@
+#nullable enable
 namespace MiniSupermarket.WinForms;
 
-internal class ManagementListForm<T> : UserControl where T : class
+internal class ManagementListForm<T> : Form where T : class
 {
     protected readonly DataGridView Grid = new()
     {
-        Dock = DockStyle.Fill, ReadOnly = true, AutoGenerateColumns = false,
-        AllowUserToAddRows = false, AllowUserToDeleteRows = false, MultiSelect = false,
-        SelectionMode = DataGridViewSelectionMode.FullRowSelect, RowHeadersVisible = false,
-        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, BackgroundColor = SystemColors.Window,
+        Dock = DockStyle.Fill,
+        AutoGenerateColumns = false,
+        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
         AccessibleName = "Danh sách kết quả"
     };
 
-    private readonly FlowLayoutPanel actions = new()
+    protected readonly FlowLayoutPanel Actions = new()
     {
-        Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, Padding = new Padding(0, 0, 0, 6)
+        Dock = DockStyle.Fill,
+        AutoSize = true,
+        WrapContents = true,
+        Margin = Padding.Empty
     };
-    private readonly Label status = new() { Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(0, 8, 0, 0) };
+
+    private readonly Label status = new()
+    {
+        Dock = DockStyle.Fill,
+        AutoSize = true,
+        Font = UiTheme.FontBody(9F),
+        ForeColor = UiTheme.TextSecondary,
+        Padding = new Padding(4, 10, 0, 0)
+    };
+
     private readonly TextBox search = new()
     {
-        Width = 210, AccessibleName = "Từ khóa tìm kiếm", Margin = new Padding(3, 8, 8, 3)
+        Width = 220,
+        AccessibleName = "Từ khóa tìm kiếm",
+        Margin = new Padding(0, 5, 8, 2)
     };
+
     private readonly Func<string, string> getEndpoint;
     private bool busy;
 
@@ -28,24 +43,60 @@ internal class ManagementListForm<T> : UserControl where T : class
         this.getEndpoint = getEndpoint;
         Text = title;
         AutoScaleMode = AutoScaleMode.Font;
-        Font = SystemFonts.MessageBoxFont;
+        Font = UiTheme.FontBody();
+        BackColor = UiTheme.CanvasBg;
         MinimumSize = new Size(740, 440);
         ClientSize = new Size(1020, 560);
 
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Padding = new Padding(16) };
+        UiTheme.StyleGrid(Grid);
+        UiTheme.StyleTextBox(search);
+
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 3,
+            Padding = new Padding(20),
+            BackColor = UiTheme.CanvasBg
+        };
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        layout.Controls.Add(actions, 0, 0);
-        layout.Controls.Add(Grid, 0, 1);
+
+        var toolbarCard = new RoundedCard
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            Padding = new Padding(14, 10, 14, 10),
+            Margin = new Padding(0, 0, 0, 14)
+        };
+        toolbarCard.Controls.Add(Actions);
+
+        var tableCard = new RoundedCard
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Padding(12),
+            Margin = Padding.Empty
+        };
+        tableCard.Controls.Add(Grid);
+
+        layout.Controls.Add(toolbarCard, 0, 0);
+        layout.Controls.Add(tableCard, 0, 1);
         layout.Controls.Add(status, 0, 2);
         Controls.Add(layout);
 
         if (searchLabel is not null)
         {
-            actions.Controls.Add(new Label { Text = searchLabel, AutoSize = true, Margin = new Padding(0, 11, 4, 3) });
-            actions.Controls.Add(search);
-            AddAction("Tìm", ReloadAsync);
+            var lblSearch = new Label
+            {
+                Text = searchLabel,
+                AutoSize = true,
+                Margin = new Padding(0, 10, 6, 2)
+            };
+            UiTheme.StyleFieldLabel(lblSearch);
+            Actions.Controls.Add(lblSearch);
+            Actions.Controls.Add(search);
+            AddAction("Tìm", ReloadAsync, ButtonVariant.Primary);
             search.KeyDown += async (_, e) =>
             {
                 if (e.KeyCode == Keys.Enter)
@@ -55,53 +106,90 @@ internal class ManagementListForm<T> : UserControl where T : class
                 }
             };
         }
+
         AddAction("Tải lại", async () =>
         {
             search.Clear();
+            OnResetFilters();
             await ReloadAsync();
-        });
+        }, ButtonVariant.Ghost);
+
         Load += async (_, _) => await PerformAsync(ReloadAsync);
+    }
+
+    protected virtual void OnResetFilters() { }
+
+    protected void AddFilterControl(Control control)
+    {
+        if (control is Label lbl) UiTheme.StyleFieldLabel(lbl);
+        else if (control is ComboBox cb) UiTheme.StyleComboBox(cb);
+        else if (control is TextBox tb) UiTheme.StyleTextBox(tb);
+        Actions.Controls.Add(control);
     }
 
     protected void AddColumn(string property, string label, float weight = 100, string? format = null)
     {
         var column = new DataGridViewTextBoxColumn
         {
-            DataPropertyName = property, HeaderText = label, FillWeight = weight, MinimumWidth = 55,
+            DataPropertyName = property,
+            HeaderText = label,
+            FillWeight = weight,
+            MinimumWidth = 55,
             SortMode = DataGridViewColumnSortMode.NotSortable
         };
         if (format is not null) column.DefaultCellStyle.Format = format;
         Grid.Columns.Add(column);
     }
 
-    protected Button AddAction(string title, Func<Task> operation)
+    protected Button AddAction(string title, Func<Task> operation, ButtonVariant? explicitVariant = null)
     {
-        var button = new Button { Text = title, AutoSize = true, MinimumSize = new Size(82, 34), Padding = new Padding(6, 0, 6, 0) };
+        var button = new Button
+        {
+            Text = title,
+            AutoSize = true,
+            Margin = new Padding(0, 2, 8, 2)
+        };
+        var variant = explicitVariant ?? InferVariant(title);
+        UiTheme.StyleButton(button, variant);
+        button.MinimumSize = new Size(84, 34);
         button.Click += async (_, _) => await PerformAsync(operation);
-        actions.Controls.Add(button);
+        Actions.Controls.Add(button);
         return button;
+    }
+
+    private static ButtonVariant InferVariant(string title)
+    {
+        if (title.Contains("Xóa", StringComparison.OrdinalIgnoreCase) ||
+            title.Contains("Hủy", StringComparison.OrdinalIgnoreCase))
+            return ButtonVariant.SoftDanger;
+        if (title.Contains("Thêm", StringComparison.OrdinalIgnoreCase) ||
+            title.Contains("Lập", StringComparison.OrdinalIgnoreCase))
+            return ButtonVariant.Primary;
+        return ButtonVariant.Secondary;
     }
 
     protected T? Selected()
     {
         if (Grid.CurrentRow?.DataBoundItem is T row) return row;
-        Form1.Report(this, "Vui lòng chọn một dòng trong danh sách.");
+        FormMainShell.Report(this, "Vui lòng chọn một dòng trong danh sách.", FeedbackKind.Warning);
         return null;
     }
 
+    protected virtual string BuildEndpoint(string encodedKeyword) => getEndpoint(encodedKeyword);
+
     protected async Task ReloadAsync()
     {
-        var rows = await ApiClientService.ReadAsync<List<T>>(getEndpoint(Uri.EscapeDataString(search.Text.Trim())));
+        var rows = await ApiClientService.ReadAsync<List<T>>(BuildEndpoint(Uri.EscapeDataString(search.Text.Trim())));
         if (IsDisposed) return;
         Grid.DataSource = rows;
-        status.Text = $"Số bản ghi: {rows.Count}";
+        status.Text = $"Tổng số bản ghi hiển thị: {rows.Count}";
     }
 
-    private async Task PerformAsync(Func<Task> operation)
+    protected async Task PerformAsync(Func<Task> operation)
     {
         if (busy) return;
         busy = true;
-        actions.Enabled = false;
+        Actions.Enabled = false;
         UseWaitCursor = true;
         try
         {
@@ -109,14 +197,14 @@ internal class ManagementListForm<T> : UserControl where T : class
         }
         catch (Exception error)
         {
-            Form1.Report(this, error.Message);
+            FormMainShell.Report(this, error.Message, FeedbackKind.Error);
         }
         finally
         {
             if (!IsDisposed)
             {
                 UseWaitCursor = false;
-                actions.Enabled = true;
+                Actions.Enabled = true;
             }
             busy = false;
         }

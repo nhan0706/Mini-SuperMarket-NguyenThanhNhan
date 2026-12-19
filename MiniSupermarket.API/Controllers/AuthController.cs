@@ -27,7 +27,7 @@ namespace MiniSupermarket.API.Controllers
                 passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) != PasswordVerificationResult.Failed)
             {
                 var token = GenerateJwtToken(user);
-                return Ok(new { success = true, token, role = user.Role });
+                return Ok(new { success = true, token, role = user.Role, username = user.Username, fullName = user.FullName });
             }
 
             // Trả về mã 401 nếu sai thông tin đăng nhập

@@ -19,7 +19,7 @@ internal sealed class FormOrders : ManagementListForm<OrderRow>
             if (Selected() is { } order)
             {
                 using var details = new FormOrderDetails(order);
-                await Form1.OpenInlineAsync(this, details);
+                await FormMainShell.OpenInlineAsync(this, details);
             }
         });
         if (SessionManager.CurrentRole == "Admin") AddAction("Hủy hóa đơn", CancelAsync);
@@ -35,14 +35,14 @@ internal sealed class FormOrders : ManagementListForm<OrderRow>
         }
 
         using var checkout = new FormCheckout(customers, products.Where(item => item.StockQuantity > 0).ToList());
-        if (await Form1.OpenInlineAsync(this, checkout)) await ReloadAsync();
+        if (await FormMainShell.OpenInlineAsync(this, checkout)) await ReloadAsync();
     }
 
     private async Task CancelAsync()
     {
         if (Selected() is not { } item) return;
         var message = $"Hủy và xóa hóa đơn {item.OrderCode} cùng các dòng chi tiết, hoàn tồn kho và thu hồi điểm thưởng?";
-        if (!await Form1.ConfirmAsync(this, message)) return;
+        if (!await FormMainShell.ConfirmAsync(this, message)) return;
 
         await ApiClientService.WriteAsync(HttpMethod.Post, $"orders/{item.OrderId}/cancel");
         await ReloadAsync();
