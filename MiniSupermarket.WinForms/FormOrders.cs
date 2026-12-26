@@ -44,7 +44,9 @@ internal sealed class FormOrders : ManagementListForm<OrderRow>
         var message = $"Hủy và xóa hóa đơn {item.OrderCode} cùng các dòng chi tiết, hoàn tồn kho và thu hồi điểm thưởng?";
         if (!await FormMainShell.ConfirmAsync(this, message)) return;
 
-        await ApiClientService.WriteAsync(HttpMethod.Post, $"orders/{item.OrderId}/cancel");
+        // Gọi API ADO.NET Transaction (DELETE /api/checkout/cancel/{orderId}) hoàn kho & khấu trừ điểm
+        await ApiClientService.WriteAsync(HttpMethod.Delete, $"checkout/cancel/{item.OrderId}");
+        FormMainShell.Report(this, $"Đã hủy thành công hóa đơn {item.OrderCode} và hoàn trả tồn kho.", FeedbackKind.Success);
         await ReloadAsync();
     }
 }

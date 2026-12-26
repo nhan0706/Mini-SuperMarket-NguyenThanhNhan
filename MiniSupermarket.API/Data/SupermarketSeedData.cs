@@ -79,23 +79,23 @@ internal static class SupermarketSeedData
             new Customer { CustomerId = 14, CustomerName = "Phan Bích Thủy", PhoneNumber = "0900001014", Address = "67 Phạm Thế Hiển, Phường Chánh Hưng, TP. HCM", RewardPoints = 480, MembershipRank = "Vàng" },
             new Customer { CustomerId = 15, CustomerName = "Dương Gia Huy", PhoneNumber = "0900001015", Address = "84 An Dương Vương, Phường An Đông, TP. HCM", RewardPoints = 35, MembershipRank = "Chuẩn" });
 
-        // Orders - Hóa đơn (15 bản ghi mẫu)
+        // Orders - Hóa đơn (15 bản ghi mẫu phân bổ đủ 5 thu ngân cashier01..cashier05 cho Stored Procedure Buổi 5)
         modelBuilder.Entity<Order>().HasData(
             new Order { OrderId = 1, OrderCode = "HD-MAU-001", CreatedDate = new DateTime(2026, 10, 1, 9, 0, 0), CustomerId = 1, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 56000m, RewardPoints = 5 },
             new Order { OrderId = 2, OrderCode = "HD-MAU-002", CreatedDate = new DateTime(2026, 10, 1, 10, 0, 0), CustomerId = 2, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 126000m, RewardPoints = 12 },
             new Order { OrderId = 3, OrderCode = "HD-MAU-003", CreatedDate = new DateTime(2026, 10, 1, 11, 0, 0), CustomerId = 3, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 65000m, RewardPoints = 6 },
             new Order { OrderId = 4, OrderCode = "HD-MAU-004", CreatedDate = new DateTime(2026, 10, 1, 12, 0, 0), CustomerId = 4, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 118000m, RewardPoints = 11 },
-            new Order { OrderId = 5, OrderCode = "HD-MAU-005", CreatedDate = new DateTime(2026, 10, 1, 13, 0, 0), CustomerId = 5, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 225000m, RewardPoints = 22 },
-            new Order { OrderId = 6, OrderCode = "HD-MAU-006", CreatedDate = new DateTime(2026, 10, 1, 14, 0, 0), CustomerId = 6, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 18000m, RewardPoints = 1 },
-            new Order { OrderId = 7, OrderCode = "HD-MAU-007", CreatedDate = new DateTime(2026, 10, 1, 15, 0, 0), CustomerId = 7, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 178000m, RewardPoints = 17 },
-            new Order { OrderId = 8, OrderCode = "HD-MAU-008", CreatedDate = new DateTime(2026, 10, 1, 16, 0, 0), CustomerId = 8, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 162000m, RewardPoints = 16 },
-            new Order { OrderId = 9, OrderCode = "HD-MAU-009", CreatedDate = new DateTime(2026, 10, 1, 17, 0, 0), CustomerId = 9, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 36000m, RewardPoints = 3 },
-            new Order { OrderId = 10, OrderCode = "HD-MAU-010", CreatedDate = new DateTime(2026, 10, 1, 18, 0, 0), CustomerId = 10, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 64000m, RewardPoints = 6 },
-            new Order { OrderId = 11, OrderCode = "HD-MAU-011", CreatedDate = new DateTime(2026, 10, 1, 19, 0, 0), CustomerId = 11, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 144000m, RewardPoints = 14 },
-            new Order { OrderId = 12, OrderCode = "HD-MAU-012", CreatedDate = new DateTime(2026, 10, 1, 20, 0, 0), CustomerId = 12, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 45000m, RewardPoints = 4 },
-            new Order { OrderId = 13, OrderCode = "HD-MAU-013", CreatedDate = new DateTime(2026, 10, 1, 21, 0, 0), CustomerId = 13, CashierUsername = "cashier01", TotalItems = 2, FinalAmount = 144000m, RewardPoints = 14 },
-            new Order { OrderId = 14, OrderCode = "HD-MAU-014", CreatedDate = new DateTime(2026, 10, 1, 22, 0, 0), CustomerId = 14, CashierUsername = "cashier01", TotalItems = 3, FinalAmount = 117000m, RewardPoints = 11 },
-            new Order { OrderId = 15, OrderCode = "HD-MAU-015", CreatedDate = new DateTime(2026, 10, 1, 23, 0, 0), CustomerId = 15, CashierUsername = "cashier01", TotalItems = 1, FinalAmount = 68000m, RewardPoints = 6 });
+            new Order { OrderId = 5, OrderCode = "HD-MAU-005", CreatedDate = new DateTime(2026, 10, 1, 13, 0, 0), CustomerId = 5, CashierUsername = "cashier02", TotalItems = 3, FinalAmount = 225000m, RewardPoints = 22 },
+            new Order { OrderId = 6, OrderCode = "HD-MAU-006", CreatedDate = new DateTime(2026, 10, 1, 14, 0, 0), CustomerId = 6, CashierUsername = "cashier02", TotalItems = 1, FinalAmount = 18000m, RewardPoints = 1 },
+            new Order { OrderId = 7, OrderCode = "HD-MAU-007", CreatedDate = new DateTime(2026, 10, 1, 15, 0, 0), CustomerId = 7, CashierUsername = "cashier02", TotalItems = 2, FinalAmount = 178000m, RewardPoints = 17 },
+            new Order { OrderId = 8, OrderCode = "HD-MAU-008", CreatedDate = new DateTime(2026, 10, 1, 16, 0, 0), CustomerId = 8, CashierUsername = "cashier03", TotalItems = 3, FinalAmount = 162000m, RewardPoints = 16 },
+            new Order { OrderId = 9, OrderCode = "HD-MAU-009", CreatedDate = new DateTime(2026, 10, 1, 17, 0, 0), CustomerId = 9, CashierUsername = "cashier03", TotalItems = 1, FinalAmount = 36000m, RewardPoints = 3 },
+            new Order { OrderId = 10, OrderCode = "HD-MAU-010", CreatedDate = new DateTime(2026, 10, 1, 18, 0, 0), CustomerId = 10, CashierUsername = "cashier04", TotalItems = 2, FinalAmount = 64000m, RewardPoints = 6 },
+            new Order { OrderId = 11, OrderCode = "HD-MAU-011", CreatedDate = new DateTime(2026, 10, 1, 19, 0, 0), CustomerId = 11, CashierUsername = "cashier04", TotalItems = 3, FinalAmount = 144000m, RewardPoints = 14 },
+            new Order { OrderId = 12, OrderCode = "HD-MAU-012", CreatedDate = new DateTime(2026, 10, 1, 20, 0, 0), CustomerId = 12, CashierUsername = "cashier04", TotalItems = 1, FinalAmount = 45000m, RewardPoints = 4 },
+            new Order { OrderId = 13, OrderCode = "HD-MAU-013", CreatedDate = new DateTime(2026, 10, 1, 21, 0, 0), CustomerId = 13, CashierUsername = "cashier05", TotalItems = 2, FinalAmount = 144000m, RewardPoints = 14 },
+            new Order { OrderId = 14, OrderCode = "HD-MAU-014", CreatedDate = new DateTime(2026, 10, 1, 22, 0, 0), CustomerId = 14, CashierUsername = "cashier05", TotalItems = 3, FinalAmount = 117000m, RewardPoints = 11 },
+            new Order { OrderId = 15, OrderCode = "HD-MAU-015", CreatedDate = new DateTime(2026, 10, 1, 23, 0, 0), CustomerId = 15, CashierUsername = "cashier05", TotalItems = 1, FinalAmount = 68000m, RewardPoints = 6 });
 
         // OrderDetails - Chi tiết hóa đơn (15 bản ghi mẫu)
         modelBuilder.Entity<OrderDetail>().HasData(

@@ -9,7 +9,6 @@ public partial class FormPOS : Form
     private readonly List<CartItemDto> _cart = new();
     private List<ProductDto> _products = new();
     private List<CustomerDto> _customers = new();
-    private Guid _requestId = Guid.NewGuid();
     private int? _selectedCustomerId;
 
     public FormPOS()
@@ -138,7 +137,8 @@ public partial class FormPOS : Form
     {
         try
         {
-            using var response = await ApiClientService.Client.GetAsync($"products/barcode/{Uri.EscapeDataString(barcode)}");
+            // Gọi API ADO.NET thuần (Connected Mode - MySqlDataReader) tra cứu mã vạch siêu tốc
+            using var response = await ApiClientService.Client.GetAsync($"ado-products/barcode/{Uri.EscapeDataString(barcode)}");
             if (response.StatusCode == HttpStatusCode.NotFound)
             {
                 FormMainShell.Report(this, $"Không tìm thấy sản phẩm có mã vạch \"{barcode}\"!", FeedbackKind.Warning);
@@ -333,25 +333,25 @@ public partial class FormPOS : Form
         btnCheckout.Text = "Đang xử lý thanh toán...";
         try
         {
+            // Gọi API ADO.NET Transaction ACID (POST /api/checkout)
             var orderRequest = new
             {
+                CashierUsername = SessionManager.CurrentUsername,
                 CustomerId = customerId,
-                RequestId = _requestId,
-                Lines = _cart.Select(i => new { i.ProductId, i.Quantity }).ToArray()
+                Items = _cart.Select(i => new { i.ProductId, i.Quantity, i.UnitPrice }).ToList()
             };
 
-            var response = await ApiClientService.Client.PostAsJsonAsync("orders", orderRequest);
+            var response = await ApiClientService.Client.PostAsJsonAsync("checkout", orderRequest);
             if (response.IsSuccessStatusCode)
             {
-                var createdOrder = await response.Content.ReadFromJsonAsync<OrderRow>();
+                var createdOrder = await response.Content.ReadFromJsonAsync<PosCheckoutResultDto>();
                 FormMainShell.Report(this,
                     createdOrder is null
                         ? "Thanh toán thành công và đã lưu hóa đơn!"
-                        : $"Thanh toán thành công · Mã {createdOrder.OrderCode} · Tổng {createdOrder.FinalAmount:N0} đ · Cộng +{createdOrder.RewardPoints} điểm.",
+                        : $"Thanh toán thành công · Mã {createdOrder.OrderCode} · Tổng {createdOrder.FinalAmount:N0} đ · Cộng +{createdOrder.RewardPointsAdded} điểm.",
                     FeedbackKind.Success);
 
                 _cart.Clear();
-                _requestId = Guid.NewGuid();
                 UpdateCartDisplay();
                 txtCashReceived.Clear();
                 txtCustomerPhone.Clear();
@@ -384,11 +384,21 @@ public partial class FormPOS : Form
         if (!await FormMainShell.ConfirmAsync(this, "Bạn có chắc muốn hủy toàn bộ giỏ hàng hiện tại?")) return;
 
         _cart.Clear();
-        _requestId = Guid.NewGuid();
         UpdateCartDisplay();
         txtCashReceived.Clear();
         txtBarcode.Focus();
     }
+}
+
+public sealed class PosCheckoutResultDto
+{
+    public bool Success { get; set; }
+    public string Message { get; set; } = string.Empty;
+    public int OrderId { get; set; }
+    public string OrderCode { get; set; } = string.Empty;
+    public int TotalItems { get; set; }
+    public decimal FinalAmount { get; set; }
+    public int RewardPointsAdded { get; set; }
 }
 
 public class CartItemDto

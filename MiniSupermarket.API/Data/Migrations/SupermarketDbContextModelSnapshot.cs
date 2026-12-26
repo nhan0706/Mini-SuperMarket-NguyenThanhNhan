@@ -419,7 +419,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 5,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier02",
                             CreatedDate = new DateTime(2026, 10, 1, 13, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 5,
                             FinalAmount = 225000m,
@@ -430,7 +430,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 6,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier02",
                             CreatedDate = new DateTime(2026, 10, 1, 14, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 6,
                             FinalAmount = 18000m,
@@ -441,7 +441,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 7,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier02",
                             CreatedDate = new DateTime(2026, 10, 1, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 7,
                             FinalAmount = 178000m,
@@ -452,7 +452,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 8,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier03",
                             CreatedDate = new DateTime(2026, 10, 1, 16, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 8,
                             FinalAmount = 162000m,
@@ -463,7 +463,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 9,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier03",
                             CreatedDate = new DateTime(2026, 10, 1, 17, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 9,
                             FinalAmount = 36000m,
@@ -474,7 +474,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 10,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier04",
                             CreatedDate = new DateTime(2026, 10, 1, 18, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 10,
                             FinalAmount = 64000m,
@@ -485,7 +485,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 11,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier04",
                             CreatedDate = new DateTime(2026, 10, 1, 19, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 11,
                             FinalAmount = 144000m,
@@ -496,7 +496,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 12,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier04",
                             CreatedDate = new DateTime(2026, 10, 1, 20, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 12,
                             FinalAmount = 45000m,
@@ -507,7 +507,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 13,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier05",
                             CreatedDate = new DateTime(2026, 10, 1, 21, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 13,
                             FinalAmount = 144000m,
@@ -518,7 +518,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 14,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier05",
                             CreatedDate = new DateTime(2026, 10, 1, 22, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 14,
                             FinalAmount = 117000m,
@@ -529,7 +529,7 @@ namespace MiniSupermarket.API.Data.Migrations
                         new
                         {
                             OrderId = 15,
-                            CashierUsername = "cashier01",
+                            CashierUsername = "cashier05",
                             CreatedDate = new DateTime(2026, 10, 1, 23, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 15,
                             FinalAmount = 68000m,

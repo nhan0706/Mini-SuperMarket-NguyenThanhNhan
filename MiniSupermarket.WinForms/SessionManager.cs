@@ -92,6 +92,11 @@ namespace MiniSupermarket.WinForms
                 if (body.RootElement.TryGetProperty("message", out var message) &&
                     message.GetString() is { Length: > 0 } detail)
                 {
+                    if (body.RootElement.TryGetProperty("errorDetail", out var errorDetail) &&
+                        errorDetail.GetString() is { Length: > 0 } extra)
+                    {
+                        return $"{detail} {extra}";
+                    }
                     return detail;
                 }
 
